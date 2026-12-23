@@ -69,7 +69,7 @@ class Source:
         )
         self.bytes[image_id] = noise(image_id)
 
-    def build(self, taxonomy=SMALL, rejected=()):
+    def build(self, taxonomy=SMALL, rejected=(), accepted=None):
         return build(
             taxonomy,
             [("/m/" + n, n) for n in NAMES],
@@ -77,6 +77,7 @@ class Source:
             self.images,
             lambda subset, image_id: self.bytes[image_id],
             rejected,
+            accepted,
         )
 
 
@@ -91,7 +92,7 @@ def source():
 
 
 def test_build_fills_every_partition_and_is_deterministic(source):
-    rows, _ = source.build()
+    rows, *_ = source.build()
     assert {(r["class"], r["partition"]) for r in rows} == {(c, p) for c in ("Cat", "Car", "Clock") for p in PARTITIONS}
     assert [r["in_scope"] for r in rows if r["class"] == "Clock"] == ["false"] * 3
     source.labels.reverse()
@@ -148,7 +149,7 @@ def test_review_page_numbers_every_image_and_escapes_author_text(source):
 
 
 def test_review_pages_show_only_photos_not_yet_accepted(source, tmp_path):
-    rows, _ = source.build()
+    rows, *_ = source.build()
     manifest = tmp_path / "manifest.csv"
     with manifest.open("w", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]))
@@ -157,10 +158,25 @@ def test_review_pages_show_only_photos_not_yet_accepted(source, tmp_path):
     (tmp_path / "review").mkdir()
     (tmp_path / "review" / "old.md").write_text("stale")
     accepted = [r["image_id"] for r in rows if r["image_id"] != "cat1"]
-    write_review(manifest, tmp_path / "review", SMALL, accepted)
+    extra = next(r for r in rows if r["image_id"] == "cat1")
+    write_review(manifest, tmp_path / "review", SMALL, accepted, [{**extra, "image_id": "extra"}])
     assert [p.name for p in (tmp_path / "review").iterdir()] == ["replacements.md"]
     page = (tmp_path / "review" / "replacements.md").read_text(encoding="utf-8")
-    assert "cat1" in page and "cat0" not in page
+    assert "cat1" in page and "extra" in page and "cat0" not in page
+
+
+def test_spares_are_the_next_candidates_for_classes_still_under_review(source):
+    for i in range(3, 12):
+        source.add(f"cat{i}", ["Cat"], [])
+    rows, _, none = source.build()
+    assert none == []
+    accepted = [r["image_id"] for r in rows if r["class"] != "Cat"]
+    again, _, spares = source.build(accepted=accepted)
+    assert again == rows
+    assert {(r["class"], r["partition"]) for r in spares} == {("Cat", "spare")} and len(spares) == 7
+    first = [r["image_id"] for r in rows if r["class"] == "Cat"]
+    after = source.build(rejected=first)[0]
+    assert [r["image_id"] for r in after if r["class"] == "Cat"] == [r["image_id"] for r in spares[:3]]
 
 
 def test_near_duplicate_by_another_author_is_excluded(source):
@@ -175,7 +191,7 @@ def test_short_class_is_replaced_by_the_next_reserve(source):
         source.add(f"dog{i}", ["Dog"], ["Cat"])
     for i in range(3):
         source.labels.append({"ImageID": f"cat{i}", "LabelName": "/m/Dog", "Confidence": "0"})
-    rows, _ = source.build()
+    rows, *_ = source.build()
     assert {r["class"] for r in rows} == {"Cat", "Dog", "Clock"}
 
 
@@ -186,14 +202,14 @@ def test_unknown_class_name_is_rejected(source):
 
 @pytest.mark.parametrize("field", ["image_id", "author_url", "sha256", "dhash"])
 def test_check_manifest_rejects_leakage(source, field):
-    rows, _ = source.build()
+    rows, *_ = source.build()
     rows[1][field] = rows[0][field]
     with pytest.raises(ValueError):
         check_manifest(rows, SMALL)
 
 
 def test_check_manifest_rejects_a_missing_image(source):
-    rows, _ = source.build()
+    rows, *_ = source.build()
     with pytest.raises(ValueError, match="quota"):
         check_manifest(rows[1:], SMALL)
 

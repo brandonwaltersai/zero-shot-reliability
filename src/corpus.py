@@ -113,12 +113,15 @@ def rejection(meta, name, active, present, absent, ancestors):
     return None
 
 
-def build(taxonomy, names, label_rows, image_rows, fetch, rejected=()):
-    """Select the corpus and return (manifest rows, census).
+def build(taxonomy, names, label_rows, image_rows, fetch, rejected=(), accepted=None):
+    """Select the corpus and return (manifest rows, census, spares).
 
     `fetch(subset, image_id)` returns image bytes. Candidates are visited in a seeded hash
     order, skipping ids a reviewer `rejected`. A class that misses its quota is
     replaced by the next unused reserve class.
+
+    Given the `accepted` ids, `spares` holds the next candidates for each class that still
+    has unreviewed photos, so one review can cover likely rejections.
     """
     present, absent = verified_labels(taxonomy, names, label_rows)
     unknown = set(rejected) - set(present)
@@ -131,9 +134,11 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=()):
     reserves = [c["open_images"] for c in taxonomy["classes"][size:]]
     cache, census = {}, {}
 
-    def select(name, in_scope, taken):
+    def slots_for(in_scope):
         quota = taxonomy["quota"]["in_scope" if in_scope else "out_of_scope"]
-        slots = [p for p in PARTITIONS for _ in range(quota[p])]
+        return [p for p in PARTITIONS for _ in range(quota[p])]
+
+    def select(name, in_scope, taken, slots):
         counts, picked = Counter(), []
         for image_id in ordered:
             if name not in present[image_id]:
@@ -178,17 +183,17 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=()):
                     "title": " ".join(meta["Title"].split()),
                 }
             )
-        census[name] = dict(counts, selected=len(picked))
-        if len(picked) < len(slots):
-            short.append(name)
-        return picked
+        return picked, dict(counts, selected=len(picked))
 
     while True:
         rows, short = [], []
-        for name in active:
-            rows += select(name, True, rows)
-        for name in taxonomy["out_of_scope"]:
-            rows += select(name, False, rows)
+        groups = [(name, True) for name in active] + [(name, False) for name in taxonomy["out_of_scope"]]
+        for name, in_scope in groups:
+            slots = slots_for(in_scope)
+            picked, census[name] = select(name, in_scope, rows, slots)
+            rows += picked
+            if len(picked) < len(slots):
+                short.append(name)
         if short:
             if len(short) > len(reserves) or not set(short) <= set(active):
                 raise Shortfall(short, census)
@@ -197,7 +202,12 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=()):
                 active[active.index(name)] = reserves.pop(0)
             continue
         check_manifest(rows, taxonomy)
-        return rows, census
+        spares = []
+        for name, in_scope in groups if accepted is not None else []:
+            waiting = sum(r["class"] == name and r["image_id"] not in accepted for r in rows)
+            if waiting:
+                spares += select(name, in_scope, rows + spares, ["spare"] * (3 + 3 * waiting // 2))[0]
+        return rows, census, spares
 
 
 def check_manifest(rows, taxonomy):
@@ -232,7 +242,7 @@ def review_page(name, rows, labels, label=None):
     return head + "<table>\n" + "\n".join(lines) + "\n</table>\n"
 
 
-def write_review(manifest, folder, taxonomy, accepted=()):
+def write_review(manifest, folder, taxonomy, accepted=(), spares=()):
     """Replace the pages in `folder` with pages of photos not yet `accepted`.
 
     Classes with ten or fewer new photos share `replacements.md`; numbering restarts per class.
@@ -242,7 +252,7 @@ def write_review(manifest, folder, taxonomy, accepted=()):
     check_manifest(rows, taxonomy)
     wording = {c["open_images"]: c["label"] for c in taxonomy["classes"]}
     grouped = defaultdict(list)
-    for row in rows:
+    for row in [*rows, *spares]:
         grouped[row["class"]].append(row)
     labels = [wording[name] for name, group in grouped.items() if group[0]["in_scope"] == "true"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -284,8 +294,11 @@ def main():
     mode.add_argument("--out", type=Path, help="build a manifest from the live tables")
     mode.add_argument("--review", type=Path, help="write review pages for an existing manifest")
     args = parser.parse_args()
+    accepted = json.loads(ACCEPTED_PATH.read_text(encoding="utf-8"))
     if args.review:
-        write_review(args.review, args.review.parent / "review", load_taxonomy(), json.loads(ACCEPTED_PATH.read_text()))
+        with args.review.with_name("spares.csv").open(encoding="utf-8", newline="") as text:
+            spares = list(csv.DictReader(text))
+        write_review(args.review, args.review.parent / "review", load_taxonomy(), accepted, spares)
         return
 
     def fetch(subset, image_id):
@@ -297,15 +310,16 @@ def main():
     try:
         rejected = json.loads(REJECTED_PATH.read_text(encoding="utf-8"))
         tables = read_tables(LABEL_URLS), read_tables(IMAGE_URLS)
-        rows, census = build(load_taxonomy(), names, *tables, fetch, rejected)
+        rows, census, spares = build(load_taxonomy(), names, *tables, fetch, rejected, accepted)
     except Shortfall as short:
         print("CENSUS", json.dumps(short.census, indent=1))
         raise
     print("CENSUS", json.dumps(census, indent=1))
-    with args.out.open("w", encoding="utf-8", newline="") as out:
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    for path, table in ((args.out, rows), (args.out.with_name("spares.csv"), spares)):
+        with path.open("w", encoding="utf-8", newline="") as out:
+            writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(table)
 
 
 if __name__ == "__main__":

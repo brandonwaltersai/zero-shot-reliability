@@ -206,7 +206,7 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=(), accepted=
         for name, in_scope in groups if accepted is not None else []:
             waiting = sum(r["class"] == name and r["image_id"] not in accepted for r in rows)
             if waiting:
-                spares += select(name, in_scope, rows + spares, ["spare"] * (3 + 3 * waiting // 2))[0]
+                spares += select(name, in_scope, rows + spares, ["spare"] * (3 + 4 * waiting))[0]
         return rows, census, spares
 
 

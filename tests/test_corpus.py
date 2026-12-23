@@ -166,14 +166,14 @@ def test_review_pages_show_only_photos_not_yet_accepted(source, tmp_path):
 
 
 def test_spares_are_the_next_candidates_for_classes_still_under_review(source):
-    for i in range(3, 12):
+    for i in range(3, 24):
         source.add(f"cat{i}", ["Cat"], [])
     rows, _, none = source.build()
     assert none == []
     accepted = [r["image_id"] for r in rows if r["class"] != "Cat"]
     again, _, spares = source.build(accepted=accepted)
     assert again == rows
-    assert {(r["class"], r["partition"]) for r in spares} == {("Cat", "spare")} and len(spares) == 7
+    assert {(r["class"], r["partition"]) for r in spares} == {("Cat", "spare")} and len(spares) == 15
     first = [r["image_id"] for r in rows if r["class"] == "Cat"]
     after = source.build(rejected=first)[0]
     assert [r["image_id"] for r in after if r["class"] == "Cat"] == [r["image_id"] for r in spares[:3]]

@@ -55,3 +55,16 @@ def test_committed_lock_matches_the_open_data(open_data):
         assert committed[model]["abstention"]["threshold"] == pytest.approx(settings["abstention"]["threshold"])
         assert committed[model]["detector"]["signal"] == settings["detector"]["signal"]
         assert committed[model]["detector"]["thresholds"] == pytest.approx(settings["detector"]["thresholds"])
+
+
+def test_published_final_results_come_from_the_locked_settings_and_saved_scores():
+    manifest, taxonomy = read_manifest(), load_taxonomy()
+    scores = read_scores(DOCS / "scores_held_out.csv", manifest, taxonomy)
+    assert {c["partition"] for c in scores} == {"held_out"}
+    lock = json.loads((DOCS / "locked_settings.json").read_text())
+    result = evaluate(scores, load_similarity(DOCS / "similarity_held_out.npz"), manifest, taxonomy, lock, "held_out")
+    published = json.loads((DOCS / "final.json").read_text())
+    for model, expected in published.items():
+        assert result[model]["verdicts"] == expected["verdicts"]
+        for key in ("accepted", "errors"):
+            assert result[model]["abstention"][key] == expected["abstention"][key]

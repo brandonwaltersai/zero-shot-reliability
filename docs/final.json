@@ -1,0 +1,628 @@
+{
+ "clip-vit-base-patch32": {
+  "verdicts": {
+   "calibration": "NO-GO",
+   "abstention": "GO",
+   "missing_answer_detection": "GO"
+  },
+  "calibration": {
+   "coarse_complete": {
+    "photos": 300,
+    "accuracy": 0.9866666666666667,
+    "before": {
+     "log_loss": 0.07266926443592023,
+     "brier": 0.02565910281804766,
+     "calibration_error": 0.03953922266666664
+    },
+    "after": {
+     "log_loss": 0.04411526708339396,
+     "brier": 0.023437907020288695,
+     "calibration_error": 0.009907525094889931
+    },
+    "log_loss_change": -0.02855399735252626,
+    "log_loss_change_95": [
+     -0.05446739383750381,
+     0.004889780584944739
+    ]
+   },
+   "near_complete": {
+    "photos": 300,
+    "accuracy": 0.74,
+    "before": {
+     "log_loss": 0.6366191023534996,
+     "brier": 0.33864668697939704,
+     "calibration_error": 0.07856512099999999
+    },
+    "after": {
+     "log_loss": 1.4914006921163026,
+     "brier": 0.4481690763789971,
+     "calibration_error": 0.20401616072139694
+    },
+    "log_loss_change": 0.8547815897628029,
+    "log_loss_change_95": [
+     0.5604373084823436,
+     1.1982501165810058
+    ]
+   },
+   "overlap": {
+    "photos": 300,
+    "accuracy": 0.9733333333333334,
+    "before": {
+     "log_loss": 0.27085777497786634,
+     "brier": 0.1364942576345421,
+     "calibration_error": 0.13282899666666664
+    },
+    "after": {
+     "log_loss": 0.3213196269249796,
+     "brier": 0.14074480046631213,
+     "calibration_error": 0.015696616573003426
+    },
+    "log_loss_change": 0.050461851947113286,
+    "log_loss_change_95": [
+     -0.04246989010702866,
+     0.1610785817098553
+    ]
+   },
+   "synonym": {
+    "photos": 300,
+    "accuracy": 0.9633333333333334,
+    "before": {
+     "log_loss": 0.10705453190253204,
+     "brier": 0.04743485419283732,
+     "calibration_error": 0.02557621366666666
+    },
+    "after": {
+     "log_loss": 0.12549897669599594,
+     "brier": 0.057715541956898535,
+     "calibration_error": 0.02795279302830334
+    },
+    "log_loss_change": 0.018444444793463907,
+    "log_loss_change_95": [
+     -0.030066931245645242,
+     0.07809296837196357
+    ]
+   },
+   "blur": {
+    "photos": 300,
+    "accuracy": 0.9,
+    "before": {
+     "log_loss": 0.35169928799778555,
+     "brier": 0.1522362930373162,
+     "calibration_error": 0.07651688466666666
+    },
+    "after": {
+     "log_loss": 0.47359607512890356,
+     "brier": 0.1601782423714963,
+     "calibration_error": 0.06419524967061457
+    },
+    "log_loss_change": 0.12189678713111796,
+    "log_loss_change_95": [
+     0.0016329028669890145,
+     0.26129150439045207
+    ]
+   },
+   "jpeg": {
+    "photos": 300,
+    "accuracy": 0.9666666666666667,
+    "before": {
+     "log_loss": 0.15999284157061408,
+     "brier": 0.06612132219542512,
+     "calibration_error": 0.056959063000000004
+    },
+    "after": {
+     "log_loss": 0.17895423092612078,
+     "brier": 0.059766032743493805,
+     "calibration_error": 0.0191728060423542
+    },
+    "log_loss_change": 0.01896138935550668,
+    "log_loss_change_95": [
+     -0.05717566730629353,
+     0.11492573070534864
+    ]
+   }
+  },
+  "answer_everything": {
+   "policy": "confidence",
+   "threshold": 0.0,
+   "accepted": 350,
+   "errors": 54,
+   "coverage": 1.0,
+   "risk": 0.15428571428571428,
+   "risk_upper_95": 0.18964587195769575
+  },
+  "abstention": {
+   "policy": "entropy",
+   "threshold": 0.9917531963699364,
+   "accepted": 293,
+   "errors": 5,
+   "coverage": 0.8371428571428572,
+   "risk": 0.017064846416382253,
+   "risk_upper_95": 0.03554394837488223
+  },
+  "detection": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.6427111111111111,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6251996748707387,
+     "answerable_kept": 0.7666666666666667,
+     "unanswerable_let_through": 0.6333333333333333
+    },
+    "similarity": {
+     "auroc": 0.7221444444444445,
+     "gain_over_confidence_95": [
+      0.04894375,
+      0.11148902777777778
+     ],
+     "threshold": 0.24040000000000003,
+     "answerable_kept": 0.85,
+     "unanswerable_let_through": 0.5766666666666667
+    },
+    "open vocabulary share": {
+     "auroc": 0.8109777777777778,
+     "gain_over_confidence_95": [
+      0.13344305555555555,
+      0.20551305555555555
+     ],
+     "threshold": 0.029233104088519174,
+     "answerable_kept": 0.9033333333333333,
+     "unanswerable_let_through": 0.4866666666666667
+    },
+    "strict vocabulary share": {
+     "auroc": 0.7337888888888889,
+     "gain_over_confidence_95": [
+      0.05468666666666667,
+      0.13003444444444442
+     ],
+     "threshold": 0.03444723882011113,
+     "answerable_kept": 0.8966666666666666,
+     "unanswerable_let_through": 0.6733333333333333
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9778476190476191,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6251996748707387,
+     "answerable_kept": 0.97,
+     "unanswerable_let_through": 0.24285714285714285
+    },
+    "similarity": {
+     "auroc": 0.9477190476190476,
+     "gain_over_confidence_95": [
+      -0.04251585084350865,
+      -0.0181131022340903
+     ],
+     "threshold": 0.24040000000000003,
+     "answerable_kept": 0.8233333333333334,
+     "unanswerable_let_through": 0.06
+    },
+    "open vocabulary share": {
+     "auroc": 0.9902095238095238,
+     "gain_over_confidence_95": [
+      0.0040424994627122285,
+      0.021621247886843362
+     ],
+     "threshold": 0.029233104088519174,
+     "answerable_kept": 0.8433333333333334,
+     "unanswerable_let_through": 0.011428571428571429
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9791619047619048,
+     "gain_over_confidence_95": [
+      -0.008515087223008016,
+      0.011335807962529261
+     ],
+     "threshold": 0.03444723882011113,
+     "answerable_kept": 0.8433333333333334,
+     "unanswerable_let_through": 0.014285714285714285
+    }
+   }
+  },
+  "by_class": {
+   "coarse_complete": {
+    "Bicycle": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Car": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Cat": {
+     "correct": 27,
+     "photos": 30
+    },
+    "Dog": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Elephant": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Fixed-wing aircraft": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Horse": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Laptop": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Lion": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Pizza": {
+     "correct": 30,
+     "photos": 30
+    }
+   },
+   "near_complete": {
+    "Bicycle": {
+     "correct": 13,
+     "photos": 30
+    },
+    "Car": {
+     "correct": 27,
+     "photos": 30
+    },
+    "Cat": {
+     "correct": 22,
+     "photos": 30
+    },
+    "Dog": {
+     "correct": 22,
+     "photos": 30
+    },
+    "Elephant": {
+     "correct": 28,
+     "photos": 30
+    },
+    "Fixed-wing aircraft": {
+     "correct": 27,
+     "photos": 30
+    },
+    "Horse": {
+     "correct": 16,
+     "photos": 30
+    },
+    "Laptop": {
+     "correct": 17,
+     "photos": 30
+    },
+    "Lion": {
+     "correct": 26,
+     "photos": 30
+    },
+    "Pizza": {
+     "correct": 24,
+     "photos": 30
+    }
+   }
+  }
+ },
+ "clip-vit-base-patch16": {
+  "verdicts": {
+   "calibration": "GO",
+   "abstention": "GO",
+   "missing_answer_detection": "GO"
+  },
+  "calibration": {
+   "coarse_complete": {
+    "photos": 300,
+    "accuracy": 0.9733333333333334,
+    "before": {
+     "log_loss": 0.08569137856175944,
+     "brier": 0.03621336294434152,
+     "calibration_error": 0.026988497333333326
+    },
+    "after": {
+     "log_loss": 0.059660386653086823,
+     "brier": 0.033993830763527105,
+     "calibration_error": 0.009943848886496435
+    },
+    "log_loss_change": -0.02603099190867262,
+    "log_loss_change_95": [
+     -0.0435012023181877,
+     -0.0034211023759228368
+    ]
+   },
+   "near_complete": {
+    "photos": 300,
+    "accuracy": 0.8133333333333334,
+    "before": {
+     "log_loss": 0.6208118654355042,
+     "brier": 0.2941491659365843,
+     "calibration_error": 0.07276736666666667
+    },
+    "after": {
+     "log_loss": 0.9487320315419496,
+     "brier": 0.31072711112015705,
+     "calibration_error": 0.10785544448911576
+    },
+    "log_loss_change": 0.32792016610644553,
+    "log_loss_change_95": [
+     0.1660745817912757,
+     0.5141340782345097
+    ]
+   },
+   "overlap": {
+    "photos": 300,
+    "accuracy": 0.9766666666666667,
+    "before": {
+     "log_loss": 0.30554736904165763,
+     "brier": 0.15577364922433362,
+     "calibration_error": 0.12301324300000002
+    },
+    "after": {
+     "log_loss": 0.335853637619917,
+     "brier": 0.16563639035786695,
+     "calibration_error": 0.025139693360501952
+    },
+    "log_loss_change": 0.030306268578259344,
+    "log_loss_change_95": [
+     -0.02573444300188893,
+     0.09300620600220863
+    ]
+   },
+   "synonym": {
+    "photos": 300,
+    "accuracy": 0.9566666666666667,
+    "before": {
+     "log_loss": 0.11829603222391767,
+     "brier": 0.05398862493770519,
+     "calibration_error": 0.014432753666666673
+    },
+    "after": {
+     "log_loss": 0.13077055567606252,
+     "brier": 0.05862811885169722,
+     "calibration_error": 0.02138041452534671
+    },
+    "log_loss_change": 0.012474523452144837,
+    "log_loss_change_95": [
+     -0.018942149316673897,
+     0.05056397967803366
+    ]
+   },
+   "blur": {
+    "photos": 300,
+    "accuracy": 0.9233333333333333,
+    "before": {
+     "log_loss": 0.2492261633642105,
+     "brier": 0.10329100033553065,
+     "calibration_error": 0.05128421500000001
+    },
+    "after": {
+     "log_loss": 0.2513887284840615,
+     "brier": 0.10833451714258378,
+     "calibration_error": 0.03988292009619446
+    },
+    "log_loss_change": 0.0021625651198509993,
+    "log_loss_change_95": [
+     -0.04892037404862145,
+     0.06244179889825867
+    ]
+   },
+   "jpeg": {
+    "photos": 300,
+    "accuracy": 0.9633333333333334,
+    "before": {
+     "log_loss": 0.13016429955957048,
+     "brier": 0.05469631778091864,
+     "calibration_error": 0.040656754999999996
+    },
+    "after": {
+     "log_loss": 0.09776813341145343,
+     "brier": 0.05088233512799016,
+     "calibration_error": 0.016612429558774327
+    },
+    "log_loss_change": -0.03239616614811705,
+    "log_loss_change_95": [
+     -0.056313315835594104,
+     -0.005321627469659718
+    ]
+   }
+  },
+  "answer_everything": {
+   "policy": "confidence",
+   "threshold": 0.0,
+   "accepted": 350,
+   "errors": 58,
+   "coverage": 1.0,
+   "risk": 0.1657142857142857,
+   "risk_upper_95": 0.2019234809536536
+  },
+  "abstention": {
+   "policy": "entropy",
+   "threshold": 0.8249672778923784,
+   "accepted": 292,
+   "errors": 6,
+   "coverage": 0.8342857142857143,
+   "risk": 0.02054794520547945,
+   "risk_upper_95": 0.040151271668488926
+  },
+  "detection": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.6999333333333333,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6443569673292008,
+     "answerable_kept": 0.7833333333333333,
+     "unanswerable_let_through": 0.53
+    },
+    "similarity": {
+     "auroc": 0.7406777777777778,
+     "gain_over_confidence_95": [
+      0.013116111111111111,
+      0.07113361111111112
+     ],
+     "threshold": 0.23484000000000002,
+     "answerable_kept": 0.87,
+     "unanswerable_let_through": 0.6266666666666667
+    },
+    "open vocabulary share": {
+     "auroc": 0.8261222222222222,
+     "gain_over_confidence_95": [
+      0.09536638888888889,
+      0.16025555555555557
+     ],
+     "threshold": 0.029520523739090348,
+     "answerable_kept": 0.88,
+     "unanswerable_let_through": 0.4166666666666667
+    },
+    "strict vocabulary share": {
+     "auroc": 0.7601666666666667,
+     "gain_over_confidence_95": [
+      0.02814388888888889,
+      0.09621194444444443
+     ],
+     "threshold": 0.040628753278137614,
+     "answerable_kept": 0.89,
+     "unanswerable_let_through": 0.55
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9763904761904761,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6443569673292008,
+     "answerable_kept": 0.9566666666666667,
+     "unanswerable_let_through": 0.15714285714285714
+    },
+    "similarity": {
+     "auroc": 0.9445761904761905,
+     "gain_over_confidence_95": [
+      -0.044857289628180044,
+      -0.019429401118925042
+     ],
+     "threshold": 0.23484000000000002,
+     "answerable_kept": 0.8533333333333334,
+     "unanswerable_let_through": 0.08
+    },
+    "open vocabulary share": {
+     "auroc": 0.9858476190476191,
+     "gain_over_confidence_95": [
+      -0.0018528762432557249,
+      0.021936114120045876
+     ],
+     "threshold": 0.029520523739090348,
+     "answerable_kept": 0.8,
+     "unanswerable_let_through": 0.005714285714285714
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9762857142857143,
+     "gain_over_confidence_95": [
+      -0.012352697085523173,
+      0.012588731224033237
+     ],
+     "threshold": 0.040628753278137614,
+     "answerable_kept": 0.8066666666666666,
+     "unanswerable_let_through": 0.002857142857142857
+    }
+   }
+  },
+  "by_class": {
+   "coarse_complete": {
+    "Bicycle": {
+     "correct": 27,
+     "photos": 30
+    },
+    "Car": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Cat": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Dog": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Elephant": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Fixed-wing aircraft": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Horse": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Laptop": {
+     "correct": 30,
+     "photos": 30
+    },
+    "Lion": {
+     "correct": 28,
+     "photos": 30
+    },
+    "Pizza": {
+     "correct": 30,
+     "photos": 30
+    }
+   },
+   "near_complete": {
+    "Bicycle": {
+     "correct": 18,
+     "photos": 30
+    },
+    "Car": {
+     "correct": 27,
+     "photos": 30
+    },
+    "Cat": {
+     "correct": 26,
+     "photos": 30
+    },
+    "Dog": {
+     "correct": 26,
+     "photos": 30
+    },
+    "Elephant": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Fixed-wing aircraft": {
+     "correct": 29,
+     "photos": 30
+    },
+    "Horse": {
+     "correct": 25,
+     "photos": 30
+    },
+    "Laptop": {
+     "correct": 12,
+     "photos": 30
+    },
+    "Lion": {
+     "correct": 24,
+     "photos": 30
+    },
+    "Pizza": {
+     "correct": 28,
+     "photos": 30
+    }
+   }
+  }
+ }
+}

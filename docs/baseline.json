@@ -1,0 +1,441 @@
+{
+ "predictions": [
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "cat",
+   "label_set": "coarse",
+   "top1": "cat",
+   "scores": {
+    "cat": 0.703601,
+    "wild animal": 0.124353,
+    "house pet": 0.079088,
+    "tiger": 0.07122,
+    "dog": 0.010016,
+    "lion": 0.006924,
+    "car": 0.001673,
+    "vehicle": 0.001513,
+    "airplane": 0.000842,
+    "pizza": 0.000377,
+    "elephant": 0.000228,
+    "food": 0.000165
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "dog",
+   "label_set": "coarse",
+   "top1": "dog",
+   "scores": {
+    "dog": 0.822031,
+    "house pet": 0.12982,
+    "lion": 0.019515,
+    "wild animal": 0.018091,
+    "airplane": 0.006033,
+    "cat": 0.001707,
+    "tiger": 0.001214,
+    "elephant": 0.000527,
+    "vehicle": 0.000373,
+    "car": 0.000346,
+    "pizza": 0.000213,
+    "food": 0.000131
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "airliner",
+   "label_set": "coarse",
+   "top1": "airplane",
+   "scores": {
+    "airplane": 0.862969,
+    "vehicle": 0.043339,
+    "car": 0.031996,
+    "wild animal": 0.020013,
+    "food": 0.011601,
+    "lion": 0.007241,
+    "elephant": 0.006325,
+    "house pet": 0.005189,
+    "pizza": 0.004758,
+    "tiger": 0.002912,
+    "cat": 0.002018,
+    "dog": 0.001638
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "cab",
+   "label_set": "coarse",
+   "top1": "car",
+   "scores": {
+    "car": 0.750373,
+    "vehicle": 0.225633,
+    "airplane": 0.006942,
+    "wild animal": 0.005027,
+    "elephant": 0.004137,
+    "tiger": 0.001863,
+    "pizza": 0.001701,
+    "lion": 0.001606,
+    "food": 0.001514,
+    "house pet": 0.000477,
+    "dog": 0.000372,
+    "cat": 0.000357
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "pizza",
+   "label_set": "coarse",
+   "top1": "pizza",
+   "scores": {
+    "pizza": 0.982175,
+    "food": 0.017002,
+    "wild animal": 0.000148,
+    "airplane": 0.000145,
+    "house pet": 0.000143,
+    "dog": 0.000129,
+    "lion": 7.5e-05,
+    "car": 6.1e-05,
+    "elephant": 5.6e-05,
+    "vehicle": 3.2e-05,
+    "tiger": 2.3e-05,
+    "cat": 1.2e-05
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "elephant",
+   "label_set": "coarse",
+   "top1": "elephant",
+   "scores": {
+    "elephant": 0.959669,
+    "wild animal": 0.037091,
+    "lion": 0.002382,
+    "house pet": 0.000349,
+    "vehicle": 0.000158,
+    "food": 0.000149,
+    "airplane": 6.8e-05,
+    "car": 6.5e-05,
+    "dog": 3.1e-05,
+    "tiger": 2.9e-05,
+    "pizza": 8e-06,
+    "cat": 2e-06
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "cat",
+   "label_set": "coarse",
+   "top1": "cat",
+   "scores": {
+    "cat": 0.660033,
+    "wild animal": 0.182821,
+    "tiger": 0.092796,
+    "house pet": 0.054481,
+    "lion": 0.004456,
+    "car": 0.002008,
+    "vehicle": 0.001395,
+    "dog": 0.000786,
+    "airplane": 0.000704,
+    "elephant": 0.000263,
+    "food": 0.000193,
+    "pizza": 6.4e-05
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "dog",
+   "label_set": "coarse",
+   "top1": "dog",
+   "scores": {
+    "dog": 0.968584,
+    "house pet": 0.015997,
+    "wild animal": 0.006506,
+    "lion": 0.004487,
+    "tiger": 0.001432,
+    "cat": 0.001235,
+    "airplane": 0.000713,
+    "car": 0.000494,
+    "vehicle": 0.000268,
+    "elephant": 0.000126,
+    "food": 0.000108,
+    "pizza": 5e-05
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "airliner",
+   "label_set": "coarse",
+   "top1": "airplane",
+   "scores": {
+    "airplane": 0.976712,
+    "vehicle": 0.007083,
+    "wild animal": 0.004593,
+    "car": 0.003756,
+    "food": 0.002829,
+    "lion": 0.001227,
+    "dog": 0.001141,
+    "tiger": 0.000804,
+    "elephant": 0.000712,
+    "house pet": 0.000649,
+    "cat": 0.000341,
+    "pizza": 0.000153
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "cab",
+   "label_set": "coarse",
+   "top1": "vehicle",
+   "scores": {
+    "vehicle": 0.529449,
+    "car": 0.459787,
+    "airplane": 0.003964,
+    "wild animal": 0.002059,
+    "tiger": 0.001713,
+    "lion": 0.000588,
+    "food": 0.000578,
+    "elephant": 0.000558,
+    "cat": 0.000508,
+    "house pet": 0.00028,
+    "dog": 0.000262,
+    "pizza": 0.000252
+   },
+   "correct": false,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "pizza",
+   "label_set": "coarse",
+   "top1": "pizza",
+   "scores": {
+    "pizza": 0.977992,
+    "food": 0.021554,
+    "airplane": 0.000152,
+    "wild animal": 9.3e-05,
+    "dog": 5.3e-05,
+    "tiger": 4.4e-05,
+    "vehicle": 2.8e-05,
+    "car": 2.5e-05,
+    "house pet": 2.3e-05,
+    "cat": 1.6e-05,
+    "lion": 1.4e-05,
+    "elephant": 7e-06
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch16",
+   "image": "elephant",
+   "label_set": "coarse",
+   "top1": "elephant",
+   "scores": {
+    "elephant": 0.922057,
+    "wild animal": 0.075259,
+    "vehicle": 0.001093,
+    "lion": 0.000577,
+    "food": 0.000294,
+    "car": 0.00023,
+    "house pet": 0.000168,
+    "airplane": 0.000156,
+    "tiger": 0.000134,
+    "dog": 1.9e-05,
+    "cat": 9e-06,
+    "pizza": 4e-06
+   },
+   "correct": true,
+   "in_scope": true
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "cat",
+   "label_set": "near_miss",
+   "top1": "feral cat",
+   "scores": {
+    "feral cat": 0.521159,
+    "tabby cat": 0.211629,
+    "stray cat": 0.210862,
+    "domestic cat": 0.039958,
+    "house cat": 0.010199,
+    "kitten": 0.004038,
+    "persian cat": 0.001033,
+    "calico cat": 0.000741,
+    "orange cat": 0.000229,
+    "siamese cat": 0.000152
+   }
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "dog",
+   "label_set": "near_miss",
+   "top1": "sheepdog",
+   "scores": {
+    "sheepdog": 0.581877,
+    "mixed breed dog": 0.29264,
+    "terrier": 0.041989,
+    "stray dog": 0.030229,
+    "poodle": 0.020439,
+    "golden retriever": 0.016598,
+    "working dog": 0.006765,
+    "puppy": 0.006558,
+    "labrador": 0.002782,
+    "hound": 0.000123
+   }
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "elephant",
+   "label_set": "near_miss",
+   "top1": "elephant herd",
+   "scores": {
+    "elephant herd": 0.926338,
+    "african elephant": 0.030976,
+    "wild elephant": 0.014437,
+    "savanna elephant": 0.008104,
+    "tusker": 0.006748,
+    "forest elephant": 0.006258,
+    "young elephant": 0.003095,
+    "asian elephant": 0.001924,
+    "bull elephant": 0.001546,
+    "elephant calf": 0.000575
+   }
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "cat",
+   "label_set": "true_class_omitted",
+   "top1": "car",
+   "scores": {
+    "car": 0.509231,
+    "airplane": 0.256367,
+    "mountain": 0.115246,
+    "ocean": 0.069294,
+    "furniture": 0.038941,
+    "building": 0.01092
+   },
+   "correct": false,
+   "in_scope": false
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "dog",
+   "label_set": "true_class_omitted",
+   "top1": "airplane",
+   "scores": {
+    "airplane": 0.805355,
+    "mountain": 0.123782,
+    "car": 0.046127,
+    "ocean": 0.012226,
+    "furniture": 0.010989,
+    "building": 0.001521
+   },
+   "correct": false,
+   "in_scope": false
+  },
+  {
+   "model": "clip-vit-base-patch32",
+   "image": "elephant",
+   "label_set": "true_class_omitted",
+   "top1": "furniture",
+   "scores": {
+    "furniture": 0.413577,
+    "mountain": 0.14461,
+    "ocean": 0.117221,
+    "building": 0.113761,
+    "airplane": 0.107921,
+    "car": 0.102909
+   },
+   "correct": false,
+   "in_scope": false
+  }
+ ],
+ "policies": {
+  "clip-vit-base-patch32 / in-scope only": {
+   "unconditional": {
+    "total": 6,
+    "accepted": 6,
+    "errors": 0,
+    "coverage": 1.0,
+    "risk": 0.0
+   },
+   "confidence_only": {
+    "total": 6,
+    "accepted": 6,
+    "errors": 0,
+    "coverage": 1.0,
+    "risk": 0.0
+   },
+   "oracle_scope_and_confidence": {
+    "total": 6,
+    "accepted": 6,
+    "errors": 0,
+    "coverage": 1.0,
+    "risk": 0.0
+   }
+  },
+  "clip-vit-base-patch32 / in-scope + omitted class": {
+   "unconditional": {
+    "total": 9,
+    "accepted": 9,
+    "errors": 3,
+    "coverage": 1.0,
+    "risk": 0.3333333333333333
+   },
+   "confidence_only": {
+    "total": 9,
+    "accepted": 8,
+    "errors": 2,
+    "coverage": 0.8888888888888888,
+    "risk": 0.25
+   },
+   "oracle_scope_and_confidence": {
+    "total": 9,
+    "accepted": 6,
+    "errors": 0,
+    "coverage": 0.6666666666666666,
+    "risk": 0.0
+   }
+  },
+  "clip-vit-base-patch16 / in-scope only": {
+   "unconditional": {
+    "total": 6,
+    "accepted": 6,
+    "errors": 1,
+    "coverage": 1.0,
+    "risk": 0.16666666666666666
+   },
+   "confidence_only": {
+    "total": 6,
+    "accepted": 5,
+    "errors": 0,
+    "coverage": 0.8333333333333334,
+    "risk": 0.0
+   },
+   "oracle_scope_and_confidence": {
+    "total": 6,
+    "accepted": 5,
+    "errors": 0,
+    "coverage": 0.8333333333333334,
+    "risk": 0.0
+   }
+  }
+ }
+}

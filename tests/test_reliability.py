@@ -164,3 +164,19 @@ def test_label_sensitivity_experiment_shows_near_miss_effect_on_at_least_one_sub
         assert 0.0 <= r["near_miss"]["top1"] <= 1.0
     confidence_dropped = [name for name, r in results.items() if r["near_miss"]["top1"] < r["coarse"]["top1"]]
     assert len(confidence_dropped) >= 1
+
+
+@pytest.mark.slow
+def test_real_inference_matches_committed_baseline():
+    """Real CLIP, both checkpoints, all six images: every score behind docs/results.md."""
+    import json
+
+    from src.experiments import run_baseline
+
+    path = Path(__file__).resolve().parents[1] / "docs" / "baseline.json"
+    expected, actual = json.loads(path.read_text()), run_baseline()
+    assert actual["policies"] == expected["policies"]
+    assert len(actual["predictions"]) == len(expected["predictions"])
+    for got, want in zip(actual["predictions"], expected["predictions"]):
+        assert got["scores"] == pytest.approx(want["scores"], abs=0.005)
+        assert {k: v for k, v in got.items() if k != "scores"} == {k: v for k, v in want.items() if k != "scores"}

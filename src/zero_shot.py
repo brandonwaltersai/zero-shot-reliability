@@ -18,10 +18,21 @@ from .selective import validate_scores
 
 DEFAULT_MODEL = "openai/clip-vit-base-patch32"
 
+# Hub commits the committed baseline was measured with; unlisted models use their latest.
+MODEL_REVISIONS = {
+    "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "openai/clip-vit-base-patch16": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+}
+
 
 @lru_cache(maxsize=4)
 def _get_classifier(model_id: str):
-    return pipeline(task="zero-shot-image-classification", model=model_id, device=-1)
+    return pipeline(
+        task="zero-shot-image-classification",
+        model=model_id,
+        revision=MODEL_REVISIONS.get(model_id),
+        device=-1,
+    )
 
 
 def run_zero_shot(image: Image.Image, labels: list[str], model_id: str = DEFAULT_MODEL) -> pd.DataFrame:

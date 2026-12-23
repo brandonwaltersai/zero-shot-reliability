@@ -47,13 +47,22 @@ for the cat photo):
 | dog | 0.822 / 0.692 / 0.64 | 0.582 / 0.289 / 1.15 |
 | elephant | 0.960 / 0.923 / 0.18 | 0.926 / 0.895 / 0.39 |
 
-The effect replicates on 2 of 3 subjects but is far weaker on the third:
-cat and dog both lose ~0.24–0.28 points of confidence and roughly double
-their entropy when the label set gets more granular. The elephant barely
-moves (0.960 → 0.926) — the near-miss elephant labels (bull elephant,
-tusker, savanna elephant, etc.) are visually harder to tell apart from
-each other in general, but this particular photo is apparently still
-unambiguous enough that CLIP doesn't get confused by them. **The
+The confidence drop is large on 2 of 3 subjects and far weaker on the third:
+cat loses 0.18 and dog 0.24, while the elephant barely moves (0.960 → 0.926).
+Entropy tells a different story: it rises 1.2× for the cat, 1.8× for the dog
+and 2.1× for the elephant, whose starting entropy was very low.
+
+> **Correction (December 2026).** This section used to say cat and dog lost
+> "~0.24–0.28" and "roughly double[d] their entropy". The table never
+> supported that; its measurements are unchanged and have been reproduced.
+> It also credited the elephant result to an unambiguous photo. The top label
+> there is "elephant herd" (0.926) and the photo does show a herd, so that
+> label set contains one clearly best answer. The dog set, by contrast, has no
+> label for the dog's apparent spitz/Samoyed type. The three sets therefore
+> differ in completeness as well as granularity, and this experiment cannot
+> separate the two.
+
+**The
 label-sensitivity effect is real but not universal — its size depends on
 how genuinely visually ambiguous the near-miss labels are for the
 specific image, not a fixed property of "adding more labels."**
@@ -81,6 +90,25 @@ too, at the cost of also flagging plenty of correct high-confidence
 answers) — it's a category of failure that confidence alone cannot
 distinguish from genuine certainty, because from the model's perspective
 there genuinely is no better answer inside the label set it was given.
+
+## 4) Baseline policies — same predictions, measured risk and coverage
+
+Real inference, reproduced in CI on 22 December 2026; full scores in
+[`baseline.json`](baseline.json). All 33 values in the tables above matched.
+Risk is errors ÷ accepted, using the exact-match labels from experiment 1.
+
+| Predictions | Policy | Accepted | Errors | Coverage | Risk |
+|---|---|---:|---:|---:|---:|
+| patch32, 6 in scope + 3 true class omitted | Accept everything | 9/9 | 3 | 1.00 | 0.33 |
+| same | Confidence only (0.50 / 0.10) | 8/9 | 2 | 0.89 | 0.25 |
+| same | Oracle scope + confidence | 6/9 | 0 | 0.67 | 0.00 |
+| patch16, 6 in scope | Accept everything | 6/6 | 1 | 1.00 | 0.17 |
+| same | Confidence only | 5/6 | 0 | 0.83 | 0.00 |
+
+The oracle row reads scope from the ground truth. It is an upper bound on what
+a scope signal could add, **not a detector and not a deployable result**. With
+at most nine predictions, no row estimates population risk: zero errors in six
+still allows a true error rate up to about 39% (one-sided 95% bound).
 
 ## Why this pairing
 

@@ -1,5 +1,5 @@
 {
- "version": "1.0.0-draft",
+ "version": "1.0.0",
  "seed": "zero-shot-reliability-corpus-v1",
  "near_duplicate_distance": 6,
  "corruptions": {"short_side": 224, "blur_radius": 4, "jpeg_quality": 10},

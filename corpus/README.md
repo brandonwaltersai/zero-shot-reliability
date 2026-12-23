@@ -1,4 +1,6 @@
-# Evaluation corpus v1 (draft: awaiting review by eye)
+# Evaluation corpus v1.0.0 (frozen 22 December 2026)
+
+All 700 photos in [`manifest.csv`](manifest.csv) passed review by eye. SHA-256 of the manifest: `066208cb373b0cfd6ef2b890f843946a617775f2625eae340b4b8f7329ff5d75`. Any change to it needs a new version and an entry in the change log.
 
 This protocol is written before any CLIP output exists for these images. Class names, label wording, accepted answers and quotas are in [`taxonomy.json`](taxonomy.json); selection rules are in [`src/corpus.py`](../src/corpus.py).
 
@@ -36,6 +38,11 @@ This protocol is written before any CLIP output exists for these images. Class n
 
 Each class is tested with the ten coarse labels and with five similar alternatives, each with and without the true label. This separates label similarity from label completeness, which the first experiments mixed. Two further conditions test overlapping broader labels and synonyms.
 
+Two input conditions reuse the same photos in the same partition, so they add no leakage:
+
+- **Corrupted:** each photo is resized to a short side of 224 pixels, then blurred (radius 4) or saved as JPEG at quality 10.
+- **Unknown scope:** scope is withheld from the policy, which must then abstain.
+
 ## Limits
 
 - Open Images lists the licence without guaranteeing it, and the labels can contain errors.
@@ -43,6 +50,8 @@ Each class is tested with the ten coarse labels and with five similar alternativ
 - CLIP's training data is not public, so it may have seen these photos.
 - 30 held-out images per class is too few for class-level claims.
 - Absence of other classes rests on one person's review of thumbnails, so small or hidden objects can be missed.
+
+- Laptop joined the ten classes after most photos were reviewed. The accepted guitar and pizza photos were rechecked for laptops. Clock, cat and dog photos were due the same recheck but it was not confirmed, and the other classes were judged unlikely to show one and were not rechecked.
 
 ## Change log
 

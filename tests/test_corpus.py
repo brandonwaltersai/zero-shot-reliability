@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import io
+import json
 from pathlib import Path
 
 import pytest
@@ -257,3 +258,12 @@ def test_corrupted_copies_are_repeatable_and_degraded():
     for kind, image in first.items():
         assert min(image.size) == 224
         assert image.tobytes() == second[kind].tobytes() != clean.resize(image.size).tobytes()
+
+
+def test_frozen_manifest_holds_only_reviewed_photos():
+    folder = Path(__file__).resolve().parents[1] / "corpus"
+    data = (folder / "manifest.csv").read_bytes()
+    assert hashlib.sha256(data).hexdigest() in (folder / "README.md").read_text(encoding="utf-8")
+    ids = {r["image_id"] for r in csv.DictReader(io.StringIO(data.decode("utf-8")))}
+    assert ids <= set(json.loads((folder / "accepted.json").read_text()))
+    assert not ids & set(json.loads((folder / "rejected.json").read_text()))

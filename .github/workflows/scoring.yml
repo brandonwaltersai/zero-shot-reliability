@@ -1,0 +1,29 @@
+name: scoring
+
+on:
+  push:
+    branches: [engineering/phase-3-calibration]
+    paths: [src/scoring.py, src/zero_shot.py, corpus/manifest.csv, corpus/taxonomy.json, .github/workflows/scoring.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-clip-vit-base-patch32-patch16
+      - name: Install dependencies
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch -c constraints.txt && pip install -r requirements.txt -c constraints.txt
+      - name: Score development and calibration photos
+        run: python -m src.scoring --out scores.csv
+      - name: Print scores
+        run: sha256sum scores.csv && cat scores.csv

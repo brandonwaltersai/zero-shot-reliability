@@ -158,8 +158,8 @@ def test_review_pages_show_only_photos_not_yet_accepted(source, tmp_path):
     (tmp_path / "review" / "old.md").write_text("stale")
     accepted = [r["image_id"] for r in rows if r["image_id"] != "cat1"]
     write_review(manifest, tmp_path / "review", SMALL, accepted)
-    assert [p.name for p in (tmp_path / "review").iterdir()] == ["cat.md"]
-    page = (tmp_path / "review" / "cat.md").read_text(encoding="utf-8")
+    assert [p.name for p in (tmp_path / "review").iterdir()] == ["replacements.md"]
+    page = (tmp_path / "review" / "replacements.md").read_text(encoding="utf-8")
     assert "cat1" in page and "cat0" not in page
 
 

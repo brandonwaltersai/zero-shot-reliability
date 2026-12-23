@@ -233,7 +233,10 @@ def review_page(name, rows, labels, label=None):
 
 
 def write_review(manifest, folder, taxonomy, accepted=()):
-    """Replace the pages in `folder` with one per class that has photos not yet `accepted`."""
+    """Replace the pages in `folder` with pages of photos not yet `accepted`.
+
+    Classes with ten or fewer new photos share `replacements.md`; numbering restarts per class.
+    """
     with manifest.open(encoding="utf-8", newline="") as text:
         rows = list(csv.DictReader(text))
     check_manifest(rows, taxonomy)
@@ -245,12 +248,15 @@ def write_review(manifest, folder, taxonomy, accepted=()):
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.md"):
         old.unlink()
+    pages = defaultdict(list)
     for name, members in grouped.items():
         group = [r for r in members if r["image_id"] not in accepted]
         if not group:
             continue
         page = review_page(name, group, labels, wording.get(name))
-        (folder / f"{name.lower().replace(' ', '-')}.md").write_text(page, encoding="utf-8")
+        pages["replacements" if len(group) <= 10 else name.lower().replace(" ", "-")].append(page)
+    for stem, parts in pages.items():
+        (folder / f"{stem}.md").write_text("\n".join(parts), encoding="utf-8")
 
 
 def download(url):

@@ -129,7 +129,7 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=(), accepted=
     """Select the corpus and return (manifest rows, census, spares).
 
     `fetch(subset, image_id)` returns image bytes. Candidates are visited in a seeded hash
-    order, skipping ids a reviewer `rejected`. A class that misses its quota is
+    order, `accepted` ones first, skipping ids a reviewer `rejected`. A class that misses its quota is
     replaced by the next unused reserve class.
 
     Given the `accepted` ids, `spares` holds the next candidates for each class that still
@@ -140,7 +140,10 @@ def build(taxonomy, names, label_rows, image_rows, fetch, rejected=(), accepted=
     if unknown:
         raise ValueError(f"Rejected ids that are not candidates: {sorted(unknown)}")
     metadata = {r["ImageID"]: r for r in image_rows if r["ImageID"] in present}
-    ordered = sorted(present, key=lambda i: hashlib.sha256(f"{taxonomy['seed']}:{i}".encode()).hexdigest())
+    reviewed = set(accepted or ())
+    ordered = sorted(
+        present, key=lambda i: (i not in reviewed, hashlib.sha256(f"{taxonomy['seed']}:{i}".encode()).hexdigest())
+    )
     size = taxonomy["active_classes"]
     active = [c["open_images"] for c in taxonomy["classes"][:size]]
     reserves = [c["open_images"] for c in taxonomy["classes"][size:]]

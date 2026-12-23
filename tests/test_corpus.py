@@ -180,6 +180,12 @@ def test_spares_are_the_next_candidates_for_classes_still_under_review(source):
     assert [r["image_id"] for r in after if r["class"] == "Cat"] == [r["image_id"] for r in spares[:3]]
 
 
+def test_accepted_photos_are_used_before_unreviewed_ones(source):
+    source.add("cat3", ["Cat"], [])
+    unused = {"cat0", "cat1", "cat2", "cat3"} - {r["image_id"] for r in source.build()[0]}
+    assert unused <= {r["image_id"] for r in source.build(accepted=unused)[0]}
+
+
 def test_near_duplicate_by_another_author_is_excluded(source):
     source.bytes["cat1"] = source.bytes["cat0"]
     with pytest.raises(Shortfall, match="Cat"):

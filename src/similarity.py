@@ -43,12 +43,11 @@ def load_similarity(path):
         return {"photos": photos, "texts": texts, "rows": rows, "scale": {m: float(data[f"scale/{m}"]) for m in models}}
 
 
-def encode(model_id, photos, texts):
-    """Cosine similarity of every photo with every text, and the model's own logit scale."""
+def encode(model_id, photos, prompts):
+    """Cosine similarity of every photo with every prompt, and the model's own logit scale."""
     revision = MODEL_REVISIONS[model_id]
     model = CLIPModel.from_pretrained(model_id, revision=revision).eval()
     processor = CLIPProcessor.from_pretrained(model_id, revision=revision)
-    prompts = [f"This is a photo of {t}." for t in texts]
 
     def run(some_texts, some_photos):
         inputs = processor(text=some_texts, images=some_photos, return_tensors="pt", padding=True)
@@ -73,7 +72,8 @@ def main():
     offered = {label for job in plan(manifest, rows, taxonomy) for label in job["labels"]}
     texts = sorted(offered) + sorted(set(names) - offered)
     photos = [fetch(r) for r in rows]
-    encoded = {name: encode(model_id, photos, texts) for name, model_id in MODELS.items()}
+    prompts = [f"This is a photo of {t}." for t in texts]
+    encoded = {name: encode(model_id, photos, prompts) for name, model_id in MODELS.items()}
     save_similarity(
         args.out,
         [r["image_id"] for r in rows],

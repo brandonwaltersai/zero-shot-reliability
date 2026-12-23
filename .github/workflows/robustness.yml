@@ -1,0 +1,31 @@
+name: robustness
+
+on:
+  push:
+    branches: [engineering/phase-6-robustness]
+    paths: [src/robustness.py, .github/workflows/robustness.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-clip-vit-base-patch32-patch16
+      - name: Install dependencies
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch -c constraints.txt && pip install -r requirements.txt -c constraints.txt
+      - name: Run every test, real inference included
+        run: python -m pytest tests/ -q
+      - name: Encode changed photos
+        run: python -m src.robustness encode --similarity robustness.npz
+      - name: Print similarities
+        run: sha256sum robustness.npz && base64 -w 1000 robustness.npz

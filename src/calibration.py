@@ -2,13 +2,22 @@
 
 A case holds `scores` in label order, `true` (index of the correct label, or None when no
 offered label is correct) and `correct` (whether the top label is an accepted answer).
+
+`python -m src.calibration --scores docs/scores_open.csv --out docs/calibration_open.json`
+repeats the analysis on the open partitions.
 """
 
 from __future__ import annotations
 
+import argparse
+import json
 import math
 import random
+from pathlib import Path
 
+from .compare_models import MODELS
+from .corpus import load_taxonomy
+from .scoring import read_manifest, read_scores
 from .selective import validate_scores
 
 POLICIES = ("confidence", "margin", "entropy", "combined")
@@ -125,3 +134,68 @@ def choose_policy(cases, max_risk, min_coverage):
                     best = result
                 break
     return best
+
+
+def choose_settings(cases, model, max_risk=0.05, min_coverage=0.70):
+    """Temperature and abstention policy for one model, using calibration photos only."""
+    if any(c["partition"] == "held_out" for c in cases):
+        raise ValueError("held-out rows must not be used to choose settings")
+    rows = [
+        c
+        for c in cases
+        if c["model"] == model and c["partition"] == "calibration" and c["condition"] == "coarse_complete"
+    ]
+    temperature = fit_temperature([c for c in rows if c["in_scope"]])
+    scaled = [{**c, "scores": rescale(c["scores"], temperature)} for c in rows]
+    return {"temperature": temperature, "policy": choose_policy(scaled, max_risk, min_coverage)}
+
+
+def summarize(cases, temperature):
+    """Calibration measures before and after scaling, for cases whose label set has the answer."""
+    scaled = [{**c, "scores": rescale(c["scores"], temperature)} for c in cases]
+    change = [b - a for a, b in zip(log_loss_each(cases), log_loss_each(scaled))]
+    measures = {"log_loss": log_loss, "brier": brier, "calibration_error": calibration_error}
+    return {
+        "photos": len(cases),
+        "accuracy": sum(c["correct"] for c in cases) / len(cases),
+        "before": {name: f(cases) for name, f in measures.items()},
+        "after": {name: f(scaled) for name, f in measures.items()},
+        "log_loss_change": math.fsum(change) / len(change),
+        "log_loss_change_95": paired_interval(change),
+    }
+
+
+def analyse_open(cases, model):
+    """Chosen settings and every planned measure for one model on the open partitions."""
+    settings = choose_settings(cases, model)
+    result = {**settings, "calibration": {}}
+    mine = [c for c in cases if c["model"] == model]
+    for partition in ("calibration", "development"):
+        for condition in ("coarse_complete", "near_complete", "overlap", "synonym", "blur", "jpeg"):
+            rows = [c for c in mine if (c["partition"], c["condition"]) == (partition, condition) and c["in_scope"]]
+            result["calibration"][f"{partition} / {condition}"] = summarize(rows, settings["temperature"])
+    everything = [c for c in mine if (c["partition"], c["condition"]) == ("calibration", "coarse_complete")]
+    result["answer_everything"] = selective_result(everything, "confidence", 0.0)
+    result["confident_when_answer_missing"] = {}
+    for condition in ("coarse_omitted", "near_omitted"):
+        rows = [c for c in mine if (c["partition"], c["condition"]) == ("calibration", condition)]
+        result["confident_when_answer_missing"][condition] = {
+            "photos": len(rows),
+            "raw_top_score_at_least_0.5": sum(max(c["scores"]) >= 0.5 for c in rows),
+            "raw_top_score_at_least_0.8": sum(max(c["scores"]) >= 0.8 for c in rows),
+        }
+    return result
+
+
+def main():
+    """Analyse saved open-partition scores and write the results as JSON."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scores", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    cases = read_scores(args.scores, read_manifest(), load_taxonomy())
+    args.out.write_text(json.dumps({m: analyse_open(cases, m) for m in MODELS}, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

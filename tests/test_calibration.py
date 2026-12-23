@@ -1,4 +1,6 @@
+import json
 import math
+from pathlib import Path
 
 import pytest
 
@@ -7,6 +9,7 @@ from src.calibration import (
     accept,
     calibration_error,
     choose_policy,
+    choose_settings,
     fit_temperature,
     log_loss,
     paired_interval,
@@ -14,7 +17,8 @@ from src.calibration import (
     risk_upper_bound,
     selective_result,
 )
-from src.scoring import plan, read_scores, select_partitions, write_scores
+from src.corpus import load_taxonomy
+from src.scoring import plan, read_manifest, read_scores, select_partitions, write_scores
 
 
 def case(scores, true):
@@ -127,3 +131,44 @@ def test_scores_round_trip_with_the_true_label(tmp_path):
     assert rows["a", "coarse_omitted"]["true"] is None
     assert rows["b", "coarse_complete"]["true"] is None and rows["b", "coarse_complete"]["correct"] is False
     assert rows["a", "coarse_complete"]["partition"] == "calibration"
+
+
+def test_settings_come_only_from_calibration_photos():
+    rows = [
+        {
+            **case([0.99, 0.01], 0 if i % 5 else 1),
+            "model": "m",
+            "condition": "coarse_complete",
+            "partition": "calibration",
+            "in_scope": True,
+        }
+        for i in range(100)
+    ]
+    base = choose_settings(rows, "m")
+    noise = [{**r, "partition": "development", "true": 1, "correct": False} for r in rows]
+    assert choose_settings(rows + noise, "m") == base
+    assert base["policy"] is None and base["temperature"] > 1
+
+
+def test_held_out_rows_are_refused_when_choosing_settings():
+    row = {
+        **case([0.9, 0.1], 0),
+        "model": "m",
+        "condition": "coarse_complete",
+        "partition": "held_out",
+        "in_scope": True,
+    }
+    with pytest.raises(ValueError, match="held-out"):
+        choose_settings([row], "m")
+
+
+def test_committed_open_results_come_from_the_committed_scores():
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    cases = read_scores(docs / "scores_open.csv", read_manifest(), load_taxonomy())
+    assert {c["partition"] for c in cases} == {"calibration", "development"}
+    saved = json.loads((docs / "calibration_open.json").read_text())
+    for model, expected in saved.items():
+        settings = choose_settings(cases, model)
+        assert settings["temperature"] == pytest.approx(expected["temperature"])
+        for key in ("policy", "accepted", "errors"):
+            assert settings["policy"][key] == expected["policy"][key]

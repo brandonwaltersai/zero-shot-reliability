@@ -1,0 +1,528 @@
+{
+ "clip-vit-base-patch32": {
+  "temperature": 0.2505020531064559,
+  "policy": {
+   "policy": "entropy",
+   "threshold": 0.9917531963699364,
+   "accepted": 192,
+   "errors": 4,
+   "coverage": 0.8347826086956521,
+   "risk": 0.020833333333333332,
+   "risk_upper_95": 0.04703755834755213
+  },
+  "calibration": {
+   "calibration / coarse_complete": {
+    "photos": 200,
+    "accuracy": 0.99,
+    "before": {
+     "log_loss": 0.06868495419292478,
+     "brier": 0.026299357482064054,
+     "calibration_error": 0.04300035999999997
+    },
+    "after": {
+     "log_loss": 0.024494768248216094,
+     "brier": 0.016714497431405188,
+     "calibration_error": 0.0010106635975050437
+    },
+    "log_loss_change": -0.044190185944708686,
+    "log_loss_change_95": [
+     -0.06091119732778813,
+     -0.029323529805734844
+    ]
+   },
+   "calibration / near_complete": {
+    "photos": 200,
+    "accuracy": 0.765,
+    "before": {
+     "log_loss": 0.7464930642681573,
+     "brier": 0.34181168153757113,
+     "calibration_error": 0.08944349900000002
+    },
+    "after": {
+     "log_loss": 2.1523092866016253,
+     "brier": 0.4021625802781177,
+     "calibration_error": 0.1923813452363418
+    },
+    "log_loss_change": 1.4058162223334683,
+    "log_loss_change_95": [
+     0.8371147311192605,
+     2.0534493602425448
+    ]
+   },
+   "calibration / overlap": {
+    "photos": 200,
+    "accuracy": 0.99,
+    "before": {
+     "log_loss": 0.23828798843809465,
+     "brier": 0.11536368357614729,
+     "calibration_error": 0.14298901349999998
+    },
+    "after": {
+     "log_loss": 0.2274019786452438,
+     "brier": 0.11209566311803856,
+     "calibration_error": 0.02307751875567897
+    },
+    "log_loss_change": -0.010886009792850877,
+    "log_loss_change_95": [
+     -0.09084644812245707,
+     0.09497539162004928
+    ]
+   },
+   "calibration / synonym": {
+    "photos": 200,
+    "accuracy": 0.96,
+    "before": {
+     "log_loss": 0.11369169781442424,
+     "brier": 0.04571599904514761,
+     "calibration_error": 0.02140406650000002
+    },
+    "after": {
+     "log_loss": 0.16840764761691407,
+     "brier": 0.05396459662713179,
+     "calibration_error": 0.029526679350046603
+    },
+    "log_loss_change": 0.05471594980248982,
+    "log_loss_change_95": [
+     -0.030065801396599198,
+     0.1758758350666558
+    ]
+   },
+   "calibration / blur": {
+    "photos": 200,
+    "accuracy": 0.87,
+    "before": {
+     "log_loss": 0.37878055800211924,
+     "brier": 0.16722690933085155,
+     "calibration_error": 0.078192794
+    },
+    "after": {
+     "log_loss": 0.5139588748691333,
+     "brier": 0.1973514333623491,
+     "calibration_error": 0.0899106678481073
+    },
+    "log_loss_change": 0.13517831686701398,
+    "log_loss_change_95": [
+     -0.01054229914544154,
+     0.312539646861963
+    ]
+   },
+   "calibration / jpeg": {
+    "photos": 200,
+    "accuracy": 0.955,
+    "before": {
+     "log_loss": 0.18581199412970292,
+     "brier": 0.07631746949534289,
+     "calibration_error": 0.04983024150000001
+    },
+    "after": {
+     "log_loss": 0.2543521892682712,
+     "brier": 0.07601379581195898,
+     "calibration_error": 0.022158289074629477
+    },
+    "log_loss_change": 0.06854019513856828,
+    "log_loss_change_95": [
+     -0.04696612278135092,
+     0.22945403443604764
+    ]
+   },
+   "development / coarse_complete": {
+    "photos": 100,
+    "accuracy": 1.0,
+    "before": {
+     "log_loss": 0.06806989018748279,
+     "brier": 0.022193285028119063,
+     "calibration_error": 0.05605713299999999
+    },
+    "after": {
+     "log_loss": 0.007338796527026664,
+     "brier": 0.004505418841741757,
+     "calibration_error": 0.005653568608333064
+    },
+    "log_loss_change": -0.06073109366045612,
+    "log_loss_change_95": [
+     -0.08972858354154306,
+     -0.03641462926642696
+    ]
+   },
+   "development / near_complete": {
+    "photos": 100,
+    "accuracy": 0.73,
+    "before": {
+     "log_loss": 0.7079602169369629,
+     "brier": 0.3454188524236368,
+     "calibration_error": 0.08678805799999999
+    },
+    "after": {
+     "log_loss": 1.8258142304746332,
+     "brier": 0.4616586401040736,
+     "calibration_error": 0.2238159866846206
+    },
+    "log_loss_change": 1.1178540135376702,
+    "log_loss_change_95": [
+     0.48949504423362167,
+     1.8358206121019427
+    ]
+   },
+   "development / overlap": {
+    "photos": 100,
+    "accuracy": 1.0,
+    "before": {
+     "log_loss": 0.27553611825270274,
+     "brier": 0.13621693404730018,
+     "calibration_error": 0.15508736899999997
+    },
+    "after": {
+     "log_loss": 0.3577482261808415,
+     "brier": 0.1491825107531683,
+     "calibration_error": 0.02883619999778718
+    },
+    "log_loss_change": 0.08221210792813878,
+    "log_loss_change_95": [
+     -0.08479733706267333,
+     0.2995336691261251
+    ]
+   },
+   "development / synonym": {
+    "photos": 100,
+    "accuracy": 0.96,
+    "before": {
+     "log_loss": 0.1378779444969557,
+     "brier": 0.05373857904754576,
+     "calibration_error": 0.022226935999999996
+    },
+    "after": {
+     "log_loss": 0.23482750742833805,
+     "brier": 0.06838271142801232,
+     "calibration_error": 0.03141270487642199
+    },
+    "log_loss_change": 0.09694956293138234,
+    "log_loss_change_95": [
+     -0.04076791475787845,
+     0.28107755929639655
+    ]
+   },
+   "development / blur": {
+    "photos": 100,
+    "accuracy": 0.93,
+    "before": {
+     "log_loss": 0.30488528947305826,
+     "brier": 0.13432236798422426,
+     "calibration_error": 0.11076270100000003
+    },
+    "after": {
+     "log_loss": 0.2537374150907765,
+     "brier": 0.1045275053462575,
+     "calibration_error": 0.02579344420768434
+    },
+    "log_loss_change": -0.05114787438228177,
+    "log_loss_change_95": [
+     -0.17418738550682836,
+     0.12426911004826621
+    ]
+   },
+   "development / jpeg": {
+    "photos": 100,
+    "accuracy": 0.98,
+    "before": {
+     "log_loss": 0.14146702799331778,
+     "brier": 0.05866640751236215,
+     "calibration_error": 0.076551047
+    },
+    "after": {
+     "log_loss": 0.08381069421921973,
+     "brier": 0.04185738668181152,
+     "calibration_error": 0.006900588601776505
+    },
+    "log_loss_change": -0.05765633377409804,
+    "log_loss_change_95": [
+     -0.116850930471553,
+     0.016308414085135475
+    ]
+   }
+  },
+  "answer_everything": {
+   "policy": "confidence",
+   "threshold": 0.0,
+   "accepted": 230,
+   "errors": 32,
+   "coverage": 1.0,
+   "risk": 0.1391304347826087,
+   "risk_upper_95": 0.1823365979250083
+  },
+  "confident_when_answer_missing": {
+   "coarse_omitted": {
+    "photos": 200,
+    "raw_top_score_at_least_0.5": 77,
+    "raw_top_score_at_least_0.8": 14
+   },
+   "near_omitted": {
+    "photos": 200,
+    "raw_top_score_at_least_0.5": 158,
+    "raw_top_score_at_least_0.8": 80
+   }
+  }
+ },
+ "clip-vit-base-patch16": {
+  "temperature": 0.4417093603103609,
+  "policy": {
+   "policy": "entropy",
+   "threshold": 0.8249672778923784,
+   "accepted": 199,
+   "errors": 4,
+   "coverage": 0.8652173913043478,
+   "risk": 0.020100502512562814,
+   "risk_upper_95": 0.045404499274459616
+  },
+  "calibration": {
+   "calibration / coarse_complete": {
+    "photos": 200,
+    "accuracy": 0.985,
+    "before": {
+     "log_loss": 0.06191186496742501,
+     "brier": 0.023204457918101253,
+     "calibration_error": 0.02928228399999998
+    },
+    "after": {
+     "log_loss": 0.0298211506628801,
+     "brier": 0.016370578526279413,
+     "calibration_error": 0.005172227742245301
+    },
+    "log_loss_change": -0.032090714304544916,
+    "log_loss_change_95": [
+     -0.04954211707596141,
+     -0.010915333841210961
+    ]
+   },
+   "calibration / near_complete": {
+    "photos": 200,
+    "accuracy": 0.82,
+    "before": {
+     "log_loss": 0.7364738027081894,
+     "brier": 0.29132337413272097,
+     "calibration_error": 0.08238684900000003
+    },
+    "after": {
+     "log_loss": 1.2764641065347428,
+     "brier": 0.29544068433306925,
+     "calibration_error": 0.11861010200376189
+    },
+    "log_loss_change": 0.5399903038265536,
+    "log_loss_change_95": [
+     0.25655156672378976,
+     0.8622236609437988
+    ]
+   },
+   "calibration / overlap": {
+    "photos": 200,
+    "accuracy": 0.99,
+    "before": {
+     "log_loss": 0.2585486090533272,
+     "brier": 0.13484056419345317,
+     "calibration_error": 0.1250195485
+    },
+    "after": {
+     "log_loss": 0.2601707748603374,
+     "brier": 0.14363933225122097,
+     "calibration_error": 0.034220855725668645
+    },
+    "log_loss_change": 0.0016221658070101795,
+    "log_loss_change_95": [
+     -0.05721121848948714,
+     0.07239756562339311
+    ]
+   },
+   "calibration / synonym": {
+    "photos": 200,
+    "accuracy": 0.975,
+    "before": {
+     "log_loss": 0.0732901930042677,
+     "brier": 0.030599699670730254,
+     "calibration_error": 0.021959439499999994
+    },
+    "after": {
+     "log_loss": 0.05133466949479506,
+     "brier": 0.027154693473492163,
+     "calibration_error": 0.012095824131174328
+    },
+    "log_loss_change": -0.021955523509472635,
+    "log_loss_change_95": [
+     -0.04277662080006405,
+     0.008416207616297045
+    ]
+   },
+   "calibration / blur": {
+    "photos": 200,
+    "accuracy": 0.915,
+    "before": {
+     "log_loss": 0.288264251100476,
+     "brier": 0.12864434041794767,
+     "calibration_error": 0.050504667499999975
+    },
+    "after": {
+     "log_loss": 0.2923780619350717,
+     "brier": 0.12766494066637,
+     "calibration_error": 0.02837891152823903
+    },
+    "log_loss_change": 0.00411381083459572,
+    "log_loss_change_95": [
+     -0.05644751555211069,
+     0.07490785687932006
+    ]
+   },
+   "calibration / jpeg": {
+    "photos": 200,
+    "accuracy": 0.96,
+    "before": {
+     "log_loss": 0.14833392116866861,
+     "brier": 0.06021996270822263,
+     "calibration_error": 0.03263049
+    },
+    "after": {
+     "log_loss": 0.15013480460674397,
+     "brier": 0.05705644270729313,
+     "calibration_error": 0.017776335979477576
+    },
+    "log_loss_change": 0.0018008834380753697,
+    "log_loss_change_95": [
+     -0.04493498937834423,
+     0.060193776173538084
+    ]
+   },
+   "development / coarse_complete": {
+    "photos": 100,
+    "accuracy": 0.99,
+    "before": {
+     "log_loss": 0.06104928479874208,
+     "brier": 0.020740692120782132,
+     "calibration_error": 0.037490573000000006
+    },
+    "after": {
+     "log_loss": 0.022704095407084374,
+     "brier": 0.014831503008820435,
+     "calibration_error": 0.0015155495873319502
+    },
+    "log_loss_change": -0.0383451893916577,
+    "log_loss_change_95": [
+     -0.05553636840742279,
+     -0.02363543215826879
+    ]
+   },
+   "development / near_complete": {
+    "photos": 100,
+    "accuracy": 0.83,
+    "before": {
+     "log_loss": 0.6076207713149043,
+     "brier": 0.2563811483766835,
+     "calibration_error": 0.07030198799999998
+    },
+    "after": {
+     "log_loss": 0.9350908158141561,
+     "brier": 0.2779805168786506,
+     "calibration_error": 0.10334140846191446
+    },
+    "log_loss_change": 0.32747004449925177,
+    "log_loss_change_95": [
+     0.05816709203698242,
+     0.6619471852995396
+    ]
+   },
+   "development / overlap": {
+    "photos": 100,
+    "accuracy": 0.99,
+    "before": {
+     "log_loss": 0.3159839082182243,
+     "brier": 0.16287856479243612,
+     "calibration_error": 0.144491104
+    },
+    "after": {
+     "log_loss": 0.34605683755926725,
+     "brier": 0.16106905754605713,
+     "calibration_error": 0.04346366009461497
+    },
+    "log_loss_change": 0.030072929341042935,
+    "log_loss_change_95": [
+     -0.07228481016835261,
+     0.16077690870253827
+    ]
+   },
+   "development / synonym": {
+    "photos": 100,
+    "accuracy": 0.96,
+    "before": {
+     "log_loss": 0.10157243658707144,
+     "brier": 0.0474314044120274,
+     "calibration_error": 0.02475311500000001
+    },
+    "after": {
+     "log_loss": 0.1205774922738878,
+     "brier": 0.05575436947613694,
+     "calibration_error": 0.029904273496041096
+    },
+    "log_loss_change": 0.01900505568681635,
+    "log_loss_change_95": [
+     -0.034751377323565244,
+     0.09680322409377991
+    ]
+   },
+   "development / blur": {
+    "photos": 100,
+    "accuracy": 0.96,
+    "before": {
+     "log_loss": 0.2231295699401247,
+     "brier": 0.09349006866848879,
+     "calibration_error": 0.10081719199999999
+    },
+    "after": {
+     "log_loss": 0.11513227217144144,
+     "brier": 0.06064391596679837,
+     "calibration_error": 0.014325277514553827
+    },
+    "log_loss_change": -0.10799729776868329,
+    "log_loss_change_95": [
+     -0.1517493629645363,
+     -0.06210129008008912
+    ]
+   },
+   "development / jpeg": {
+    "photos": 100,
+    "accuracy": 0.97,
+    "before": {
+     "log_loss": 0.11888141366309522,
+     "brier": 0.04936075476147238,
+     "calibration_error": 0.04529480999999999
+    },
+    "after": {
+     "log_loss": 0.07931566608309097,
+     "brier": 0.0392352047658383,
+     "calibration_error": 0.005587707699644468
+    },
+    "log_loss_change": -0.03956574758000425,
+    "log_loss_change_95": [
+     -0.07551287088544927,
+     0.006140895855240974
+    ]
+   }
+  },
+  "answer_everything": {
+   "policy": "confidence",
+   "threshold": 0.0,
+   "accepted": 230,
+   "errors": 33,
+   "coverage": 1.0,
+   "risk": 0.14347826086956522,
+   "risk_upper_95": 0.18711871814550793
+  },
+  "confident_when_answer_missing": {
+   "coarse_omitted": {
+    "photos": 200,
+    "raw_top_score_at_least_0.5": 63,
+    "raw_top_score_at_least_0.8": 13
+   },
+   "near_omitted": {
+    "photos": 200,
+    "raw_top_score_at_least_0.5": 151,
+    "raw_top_score_at_least_0.8": 68
+   }
+  }
+ }
+}

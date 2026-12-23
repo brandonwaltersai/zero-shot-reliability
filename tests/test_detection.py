@@ -1,7 +1,15 @@
 import numpy as np
 import pytest
 
-from src.detection import auroc, build_vocabulary, keep_threshold, paired_auroc_interval, share, top_similarity
+from src.detection import (
+    auroc,
+    build_vocabulary,
+    comparisons,
+    keep_threshold,
+    paired_auroc_interval,
+    share,
+    top_similarity,
+)
 from src.similarity import load_similarity, save_similarity
 
 NAMES = ["Cat", "Cat furniture", "Sea lion", "Animal", "Lynx", "Taxi", "Carnivore", "Scarf"]
@@ -61,3 +69,12 @@ def test_similarity_file_round_trip(tmp_path):
     data = load_similarity(path)
     assert data["photos"] == ["p", "q"] and data["scale"]["m"] == 100.0
     assert data["rows"]["m"]["p"]["cat"] == pytest.approx(0.31234, abs=2e-5)
+
+
+def test_comparisons_pair_photos_and_send_out_of_scope_to_the_unanswerable_side():
+    jobs = [
+        {"image_id": "a", "condition": c, "labels": [c], "expected": ["cat"]}
+        for c in ("near_complete", "near_omitted", "coarse_complete", "coarse_omitted")
+    ] + [{"image_id": "x", "condition": "coarse_complete", "labels": ["cat"], "expected": []}]
+    ids = {name: [[j["image_id"] for j in side] for side in sides] for name, sides in comparisons(jobs).items()}
+    assert ids == {"similar labels": [["a"], ["a"]], "main labels": [["a"], ["a", "x"]]}

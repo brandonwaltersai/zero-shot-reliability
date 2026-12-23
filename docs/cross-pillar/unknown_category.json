@@ -1,0 +1,99 @@
+{
+ "repository": "ai-service-delivery",
+ "commit": "58ee3b6",
+ "threshold": 0.71,
+ "minimum_known_words": 5,
+ "all_categories_known": {
+  "n": 16513,
+  "accepted": 12440,
+  "errors": 1149
+ },
+ "left_out": {
+  "Checking or savings account": {
+   "n": 3181,
+   "accepted": 1892,
+   "accepted_at_0.90_or_more": 979,
+   "top": "Money transfer/virtual currency",
+   "top_n": 1223,
+   "others_accepted": 10775,
+   "others_errors": 663
+  },
+  "Credit card": {
+   "n": 3316,
+   "accepted": 1549,
+   "accepted_at_0.90_or_more": 655,
+   "top": "Checking or savings account",
+   "top_n": 991,
+   "others_accepted": 10630,
+   "others_errors": 873
+  },
+  "Credit reporting": {
+   "n": 379,
+   "accepted": 145,
+   "accepted_at_0.90_or_more": 68,
+   "top": "Debt collection",
+   "top_n": 109,
+   "others_accepted": 12498,
+   "others_errors": 1109
+  },
+  "Debt collection": {
+   "n": 4750,
+   "accepted": 1424,
+   "accepted_at_0.90_or_more": 537,
+   "top": "Credit reporting",
+   "top_n": 611,
+   "others_accepted": 8791,
+   "others_errors": 868
+  },
+  "Money transfer/virtual currency": {
+   "n": 1518,
+   "accepted": 1070,
+   "accepted_at_0.90_or_more": 650,
+   "top": "Checking or savings account",
+   "top_n": 983,
+   "others_accepted": 11979,
+   "others_errors": 834
+  },
+  "Mortgage": {
+   "n": 1173,
+   "accepted": 308,
+   "accepted_at_0.90_or_more": 75,
+   "top": "Debt collection",
+   "top_n": 133,
+   "others_accepted": 11540,
+   "others_errors": 1136
+  },
+  "Payday/title/personal loan": {
+   "n": 656,
+   "accepted": 244,
+   "accepted_at_0.90_or_more": 96,
+   "top": "Credit card",
+   "top_n": 72,
+   "others_accepted": 12364,
+   "others_errors": 1059
+  },
+  "Student loan": {
+   "n": 630,
+   "accepted": 216,
+   "accepted_at_0.90_or_more": 78,
+   "top": "Payday/title/personal loan",
+   "top_n": 84,
+   "others_accepted": 12076,
+   "others_errors": 1173
+  },
+  "Vehicle loan or lease": {
+   "n": 910,
+   "accepted": 404,
+   "accepted_at_0.90_or_more": 175,
+   "top": "Payday/title/personal loan",
+   "top_n": 246,
+   "others_accepted": 11942,
+   "others_errors": 1106
+  }
+ },
+ "total": {
+  "n": 16513,
+  "accepted": 7252,
+  "accepted_at_0.90_or_more": 3313
+ }
+}

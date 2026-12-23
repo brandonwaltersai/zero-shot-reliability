@@ -1,10 +1,11 @@
 name: held-out
 
-# Runs only when the locked settings change, which should happen once.
+# Meant to finish once. Run 51352316777 lost its connection while downloading photos,
+# before any model ran, so this file was edited to start it again with unchanged settings.
 on:
   push:
     branches: [engineering/held-out-final]
-    paths: [docs/locked_settings.json]
+    paths: [docs/locked_settings.json, .github/workflows/held-out.yml]
 
 permissions:
   contents: read

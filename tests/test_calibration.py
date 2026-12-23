@@ -1,8 +1,14 @@
+import hashlib
+import io
 import json
 import math
+import socket
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from src.calibration import (
     POLICIES,
@@ -18,7 +24,7 @@ from src.calibration import (
     selective_result,
 )
 from src.corpus import load_taxonomy
-from src.scoring import plan, read_manifest, read_scores, select_partitions, write_scores
+from src.scoring import fetch, plan, read_manifest, read_scores, select_partitions, write_scores
 
 
 def case(scores, true):
@@ -100,6 +106,36 @@ def test_held_out_photos_need_locked_settings(tmp_path):
         select_partitions(MANIFEST, True, lock)
     lock.write_text("{}")
     assert {r["image_id"] for r in select_partitions(MANIFEST, True, lock)} == {"c"}
+
+
+def test_fetch_survives_a_dropped_connection_and_checks_the_file(monkeypatch):
+    data = io.BytesIO()
+    Image.new("RGB", (9, 9)).save(data, "PNG")
+    dropped = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if not dropped:
+                dropped.append(True)
+                self.connection.shutdown(socket.SHUT_RDWR)
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(data.getvalue())))
+            self.end_headers()
+            self.wfile.write(data.getvalue())
+
+        def log_message(self, *args):
+            """Keep test output quiet."""
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setattr("src.scoring.PIXELS_URL", f"http://127.0.0.1:{server.server_port}/{{image_id}}")
+    row = {"image_id": "a", "sha256": hashlib.sha256(data.getvalue()).hexdigest()}
+    assert fetch(row).size == (9, 9) and dropped
+    with pytest.raises(ValueError, match="no longer matches"):
+        fetch({**row, "sha256": "0"})
+    server.shutdown()
 
 
 def test_plan_covers_every_condition_and_marks_out_of_scope():

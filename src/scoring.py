@@ -14,6 +14,8 @@ from pathlib import Path
 
 import requests
 from PIL import Image
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 from .compare_models import MODELS
 from .corpus import PIXELS_URL, TAXONOMY_PATH, corrupted, label_sets, load_taxonomy
@@ -95,8 +97,11 @@ def read_scores(path, manifest, taxonomy):
 
 
 def fetch(row):
-    """Download one photo and confirm it is the reviewed file."""
-    response = requests.get(PIXELS_URL.format(**row), timeout=60)
+    """Download one photo, retrying dropped connections, and confirm it is the reviewed file."""
+    with requests.Session() as session:
+        for prefix in ("https://", "http://"):
+            session.mount(prefix, HTTPAdapter(max_retries=Retry(total=5, backoff_factor=1)))
+        response = session.get(PIXELS_URL.format(**row), timeout=60)
     response.raise_for_status()
     if hashlib.sha256(response.content).hexdigest() != row["sha256"]:
         raise ValueError(f"{row['image_id']} no longer matches the manifest")

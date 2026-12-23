@@ -25,7 +25,8 @@ This protocol is written before any CLIP output exists for these images. Class n
 ## Selection rules
 
 - Source: the validation and test splits of [Open Images V7](https://storage.googleapis.com/openimages/web/index.html), using human-verified labels only.
-- An image represents a class only if that class is verified present and every other in-scope class is verified absent, directly or through a parent class. An unlabelled class is never assumed absent.
+- An image represents a class only if that class is verified present and no other in-scope class is verified present.
+- A person then checks every selected photo by eye and rejects any that shows another in-scope class. Rejected ids and reasons go in [`rejected.json`](rejected.json), and the next candidate takes the place.
 - Each photographer contributes at most one image. Near-duplicates (difference hash within 6 of 64 bits) are excluded.
 - Images are listed as CC BY 2.0. The manifest records author, title, source and licence. Image files are not redistributed.
 - A class that misses its quota is replaced by the next reserve class in `taxonomy.json`.
@@ -40,4 +41,8 @@ Each class is tested with the ten coarse labels and with five similar alternativ
 - The five similar alternatives are not verified absent from each image.
 - CLIP's training data is not public, so it may have seen these photos.
 - 30 held-out images per class is too few for class-level claims.
-- Requiring verified absence may favour images that are easier than typical ones.
+- Absence of other classes rests on one person's review of thumbnails, so small or hidden objects can be missed.
+
+## Change log
+
+- **22 December 2026, before any CLIP run on these images:** the first rule required every other in-scope class to be verified absent. The [first build](https://github.com/brandonwaltersai/zero-shot-reliability/actions/runs/51221204215) found no image that met it for any class, because Open Images verifies only a few labels per image. The rule was replaced with the review by eye above. Targets, classes and quotas did not change.

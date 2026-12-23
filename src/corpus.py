@@ -1,7 +1,8 @@
 """Build and check the versioned evaluation corpus from Open Images human-verified labels.
 
 `python -m src.corpus --out manifest.csv` downloads the published tables, selects images
-by the rules in corpus/taxonomy.json and writes a manifest. No model is run here, so
+by the rules in corpus/taxonomy.json and writes a manifest. `--review manifest.csv` turns
+a manifest into thumbnail pages for checking by eye. No model is run here, so
 selection cannot depend on what CLIP predicts.
 """
 
@@ -10,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import tempfile
@@ -21,6 +23,7 @@ import requests
 from PIL import Image
 
 TAXONOMY_PATH = Path(__file__).resolve().parents[1] / "corpus" / "taxonomy.json"
+REJECTED_PATH = TAXONOMY_PATH.with_name("rejected.json")
 PARTITIONS = ("development", "calibration", "held_out")
 LICENSE = "https://creativecommons.org/licenses/by/2.0/"
 TABLES = "https://storage.googleapis.com/openimages"
@@ -98,8 +101,6 @@ def rejection(meta, name, active, present, absent, ancestors):
         return "conflicting labels"
     if present & set(others):
         return "another class present"
-    if any(not absent & {n, *ancestors[n]} for n in others):
-        return "absence not verified"
     if meta is None:
         return "no metadata"
     if meta["License"] != LICENSE:
@@ -111,13 +112,17 @@ def rejection(meta, name, active, present, absent, ancestors):
     return None
 
 
-def build(taxonomy, names, label_rows, image_rows, fetch):
+def build(taxonomy, names, label_rows, image_rows, fetch, rejected=()):
     """Select the corpus and return (manifest rows, census).
 
     `fetch(subset, image_id)` returns image bytes. Candidates are visited in a seeded hash
-    order. A class that misses its quota is replaced by the next unused reserve class.
+    order, skipping ids a reviewer `rejected`. A class that misses its quota is
+    replaced by the next unused reserve class.
     """
     present, absent = verified_labels(taxonomy, names, label_rows)
+    unknown = set(rejected) - set(present)
+    if unknown:
+        raise ValueError(f"Rejected ids that are not candidates: {sorted(unknown)}")
     metadata = {r["ImageID"]: r for r in image_rows if r["ImageID"] in present}
     ordered = sorted(present, key=lambda i: hashlib.sha256(f"{taxonomy['seed']}:{i}".encode()).hexdigest())
     size = taxonomy["active_classes"]
@@ -133,6 +138,9 @@ def build(taxonomy, names, label_rows, image_rows, fetch):
             if name not in present[image_id]:
                 continue
             counts["verified present"] += 1
+            if image_id in rejected:
+                counts["rejected by reviewer"] += 1
+                continue
             meta = metadata.get(image_id)
             reason = rejection(meta, name, active, present[image_id], absent[image_id], taxonomy["ancestors"])
             if reason:
@@ -164,9 +172,9 @@ def build(taxonomy, names, label_rows, image_rows, fetch):
                     "dhash": fingerprint,
                     "source_url": meta["OriginalLandingURL"],
                     "license": meta["License"],
-                    "author": meta["Author"],
+                    "author": " ".join(meta["Author"].split()),
                     "author_url": meta["AuthorProfileURL"],
-                    "title": meta["Title"],
+                    "title": " ".join(meta["Title"].split()),
                 }
             )
         census[name] = dict(counts, selected=len(picked))
@@ -209,6 +217,41 @@ def check_manifest(rows, taxonomy):
             raise ValueError(f"Near duplicates: {a['image_id']} and {b['image_id']}")
 
 
+def review_page(name, rows, labels, label=None):
+    """Markdown page of numbered thumbnails for one class, linked to the original photos."""
+    in_scope = rows[0]["in_scope"] == "true"
+    others = ", ".join(x for x in labels if not (in_scope and x == label))
+    rule = (
+        f"it does not clearly show: {name}, or it also shows any of: {others}"
+        if in_scope
+        else f"it shows any of: {others}"
+    )
+    cells = [
+        f'<td><b>{i}</b><br><img width="220" src="{PIXELS_URL.format(**r)}"><br>'
+        f'<a href="{html.escape(r["source_url"])}">{html.escape(r["author"])}</a></td>'
+        for i, r in enumerate(rows, 1)
+    ]
+    lines = ["<tr>" + "".join(cells[i : i + 3]) + "</tr>" for i in range(0, len(cells), 3)]
+    head = f"# {name}\n\nReject a photo if {rule}.\n\nPhotos are CC BY 2.0, by the linked authors.\n\n"
+    return head + "<table>\n" + "\n".join(lines) + "\n</table>\n"
+
+
+def write_review(manifest, folder, taxonomy):
+    """Write one review page per class next to each other in `folder`."""
+    with manifest.open(encoding="utf-8", newline="") as text:
+        rows = list(csv.DictReader(text))
+    check_manifest(rows, taxonomy)
+    wording = {c["open_images"]: c["label"] for c in taxonomy["classes"]}
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["class"]].append(row)
+    labels = [wording[name] for name, group in grouped.items() if group[0]["in_scope"] == "true"]
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, group in grouped.items():
+        page = review_page(name, group, labels, wording.get(name))
+        (folder / f"{name.lower().replace(' ', '-')}.md").write_text(page, encoding="utf-8")
+
+
 def download(url):
     """GET a URL into a rewound temporary file, raising on any HTTP error."""
     out = tempfile.TemporaryFile()
@@ -230,8 +273,13 @@ def read_tables(urls):
 def main():
     """Build the manifest from the live tables and print the census either way."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="build a manifest from the live tables")
+    mode.add_argument("--review", type=Path, help="write review pages for an existing manifest")
     args = parser.parse_args()
+    if args.review:
+        write_review(args.review, args.review.parent / "review", load_taxonomy())
+        return
 
     def fetch(subset, image_id):
         with download(PIXELS_URL.format(subset=subset, image_id=image_id)) as image:
@@ -240,7 +288,9 @@ def main():
     with download(NAMES_URL) as raw, io.TextIOWrapper(raw, encoding="utf-8", newline="") as text:
         names = [(row[0], row[1]) for row in csv.reader(text)]
     try:
-        rows, census = build(load_taxonomy(), names, read_tables(LABEL_URLS), read_tables(IMAGE_URLS), fetch)
+        rejected = json.loads(REJECTED_PATH.read_text(encoding="utf-8"))
+        tables = read_tables(LABEL_URLS), read_tables(IMAGE_URLS)
+        rows, census = build(load_taxonomy(), names, *tables, fetch, rejected)
     except Shortfall as short:
         print("CENSUS", json.dumps(short.census, indent=1))
         raise

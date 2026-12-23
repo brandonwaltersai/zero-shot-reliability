@@ -5,7 +5,16 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from src.corpus import LICENSE, PARTITIONS, Shortfall, build, check_manifest, label_sets, load_taxonomy
+from src.corpus import (
+    LICENSE,
+    PARTITIONS,
+    Shortfall,
+    build,
+    check_manifest,
+    label_sets,
+    load_taxonomy,
+    review_page,
+)
 
 TAXONOMY = load_taxonomy(Path(__file__).resolve().parents[1] / "corpus" / "taxonomy.json")
 SMALL = {
@@ -58,13 +67,14 @@ class Source:
         )
         self.bytes[image_id] = noise(image_id)
 
-    def build(self, taxonomy=SMALL):
+    def build(self, taxonomy=SMALL, rejected=()):
         return build(
             taxonomy,
             [("/m/" + n, n) for n in NAMES],
             self.labels,
             self.images,
             lambda subset, image_id: self.bytes[image_id],
+            rejected,
         )
 
 
@@ -76,10 +86,6 @@ def source():
         s.add(f"car{i}", ["Car"], ["Cat"])
         s.add(f"clock{i}", ["Clock"], ["Animal", "Vehicle"])
     return s
-
-
-def ids(rows):
-    return {r["image_id"] for r in rows}
 
 
 def test_build_fills_every_partition_and_is_deterministic(source):
@@ -95,7 +101,6 @@ def test_build_fills_every_partition_and_is_deterministic(source):
     "present, absent, meta, reason",
     [
         (["Cat", "Car"], [], {}, "another class present"),
-        (["Cat"], [], {}, "absence not verified"),
         (["Cat"], ["Cat", "Vehicle"], {}, "conflicting labels"),
         (["Cat"], ["Animal", "Vehicle"], {}, "conflicting labels"),
         (["Cat"], ["Vehicle"], {"License": "https://other"}, "licence"),
@@ -112,6 +117,32 @@ def test_unusable_images_are_excluded_and_counted(source, present, absent, meta,
     census = error.value.census
     assert set(census) == {"Cat", "Car", "Clock"}
     assert census["Car" if reason == "author already used" else "Cat"][reason] == 1
+
+
+def test_unlabelled_other_class_is_accepted_for_review(source):
+    source.labels = [r for r in source.labels if r["Confidence"] == "1"]
+    assert len(source.build()[0]) == 9
+
+
+def test_reviewer_rejection_is_replaced_by_the_next_candidate(source):
+    source.add("cat3", ["Cat"], [])
+    before = {r["image_id"] for r in source.build()[0] if r["class"] == "Cat"}
+    out = sorted(before)[0]
+    after = {r["image_id"] for r in source.build(rejected=[out])[0] if r["class"] == "Cat"}
+    assert after == {"cat0", "cat1", "cat2", "cat3"} - {out}
+
+
+def test_rejecting_an_unknown_image_is_an_error(source):
+    with pytest.raises(ValueError, match="typo"):
+        source.build(rejected=["typo"])
+
+
+def test_review_page_numbers_every_image_and_escapes_author_text(source):
+    source.images[0]["Author"] = "<script>|x"
+    rows = [r for r in source.build()[0] if r["class"] == "Cat"]
+    page = review_page("Cat", rows, ["cat", "car"])
+    assert all(f"<b>{i}</b>" in page and r["image_id"] in page for i, r in enumerate(rows, 1))
+    assert "<script>" not in page
 
 
 def test_near_duplicate_by_another_author_is_excluded(source):

@@ -3,7 +3,7 @@ name: corpus
 on:
   push:
     branches: [engineering/phase-2-corpus]
-    paths: [src/corpus.py, corpus/taxonomy.json, .github/workflows/corpus.yml]
+    paths: [src/corpus.py, corpus/taxonomy.json, corpus/rejected.json, .github/workflows/corpus.yml]
 
 permissions:
   contents: read
@@ -21,4 +21,4 @@ jobs:
       - name: Build manifest
         run: python -m src.corpus --out manifest.csv
       - name: Print manifest
-        run: cat manifest.csv
+        run: sha256sum manifest.csv && cat manifest.csv

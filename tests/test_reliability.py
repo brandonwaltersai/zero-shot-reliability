@@ -58,6 +58,36 @@ def test_flag_low_confidence_does_not_catch_confidently_wrong_case():
     assert flags["needs_review"] is False
 
 
+@pytest.mark.parametrize("scores", [[float("nan")] * 3, [], [1.0], [0.9, 0.9]])
+def test_confidence_metrics_rejects_invalid_scores(scores):
+    df = pd.DataFrame({"label": [str(i) for i in range(len(scores))], "score": scores})
+    with pytest.raises(ValueError):
+        confidence_metrics(df)
+
+
+def test_confidence_metrics_ignores_row_order():
+    m = confidence_metrics(pd.DataFrame({"label": ["a", "b"], "score": [0.1, 0.9]}))
+    assert m["top1"] == pytest.approx(0.9)
+    assert m["gap"] == pytest.approx(0.8)
+
+
+def test_guardrail_fails_closed_on_nan():
+    nan = float("nan")
+    assert flag_low_confidence({"top1": nan, "gap": nan})["needs_review"] is True
+
+
+def test_validate_images_rejects_mismatched_sources():
+    with pytest.raises(ValueError):
+        validate_images([Image.new("RGB", (9, 9))] * 3, ["a", "b"])
+
+
+def test_compare_models_rejects_ground_truth_for_unknown_image():
+    from src.compare_models import compare_models
+
+    with pytest.raises(ValueError, match="Cat"):
+        compare_models([Image.new("RGB", (9, 9))], ["cat", "dog"], {"Cat": ["cat"]}, image_names=["cat"])
+
+
 @pytest.mark.slow
 def test_run_zero_shot_end_to_end():
     """Full pipeline on a real image and real CLIP model -- downloads ~600MB, network required."""
@@ -134,3 +164,19 @@ def test_label_sensitivity_experiment_shows_near_miss_effect_on_at_least_one_sub
         assert 0.0 <= r["near_miss"]["top1"] <= 1.0
     confidence_dropped = [name for name, r in results.items() if r["near_miss"]["top1"] < r["coarse"]["top1"]]
     assert len(confidence_dropped) >= 1
+
+
+@pytest.mark.slow
+def test_real_inference_matches_committed_baseline():
+    """Real CLIP, both checkpoints, all six images: every score behind docs/results.md."""
+    import json
+
+    from src.experiments import run_baseline
+
+    path = Path(__file__).resolve().parents[1] / "docs" / "baseline.json"
+    expected, actual = json.loads(path.read_text()), run_baseline()
+    assert actual["policies"] == expected["policies"]
+    assert len(actual["predictions"]) == len(expected["predictions"])
+    for got, want in zip(actual["predictions"], expected["predictions"]):
+        assert got["scores"] == pytest.approx(want["scores"], abs=0.005)
+        assert {k: v for k, v in got.items() if k != "scores"} == {k: v for k, v in want.items() if k != "scores"}

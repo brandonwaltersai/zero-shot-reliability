@@ -30,6 +30,9 @@ def compare_models(
     if image_names is not None and len(image_names) != len(images):
         raise ValueError(f"image_names has {len(image_names)} entries, images has {len(images)}.")
     names = image_names if image_names is not None else [str(i) for i in range(1, len(images) + 1)]
+    unknown = set(expected_by_image) - set(names)
+    if unknown:
+        raise ValueError(f"expected_by_image has keys matching no image: {sorted(map(str, unknown))}.")
 
     rows = []
     for model_key, model_id in model_ids.items():

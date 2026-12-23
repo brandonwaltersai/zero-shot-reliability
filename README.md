@@ -19,20 +19,26 @@ model actually was to picking something else.
 Three experiments across **six diverse images** and two CLIP checkpoints
 (not a single cat photo) — model comparison, label sensitivity, and an
 incomplete-label-set failure mode. Every number in `docs/results.md`
-traces to this file (`python -m src.experiments` reproduces it exactly).
+traces to this file. `python -m src.experiments --json out.json` writes every
+score; CI checks real inference against [`docs/baseline.json`](docs/baseline.json)
+using pinned images, model revisions and package versions.
+
+### `src/selective.py`
+Risk and coverage of an accept/abstain policy. Scope (is the true class in the
+label set?) must be supplied from outside; this does **not** detect it.
 
 ### The findings
 Near-miss labels (e.g. ten overlapping cat-breed terms instead of 12
-broad categories) tank confidence and roughly double entropy on 2 of 3
-tested subjects — but barely move it on the third, so **the effect size
+broad categories) cut top-1 confidence by 0.18–0.24 on 2 of 3 tested
+subjects — but only 0.03 on the third, so **the effect size
 depends on the image, not a universal law of "more labels = more
 confusion."** Separately: when the true class is missing from the label
 set entirely, the model still returns confident-looking wrong answers —
 one at **80.5% confidence** (a dog photo labeled "airplane") — and the
 default confidence guardrail misses 2 of 3 such cases. Threshold-based
 flagging catches genuine ambiguity; it does not reliably catch an
-incomplete label taxonomy, because there's no signal inside the model's
-own confidence score that distinguishes the two failure modes.
+incomplete label taxonomy: in these examples the confidence score alone did
+not separate the two failure modes.
 
 **Full experiment writeup: [`docs/results.md`](docs/results.md).**
 

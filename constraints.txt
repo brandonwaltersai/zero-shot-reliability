@@ -1,0 +1,8 @@
+# Versions behind the last verified CI run; requirements.txt keeps the supported ranges.
+torch==2.16.0
+transformers==5.27.1
+numpy==2.4.6
+pillow==13.0.0
+requests==2.34.2
+pandas==3.1.2
+pytest==9.2.0

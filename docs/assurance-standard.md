@@ -80,5 +80,5 @@ Based on the files in each repository on 23 December 2026. "Not found" means not
 ## Next step for each pillar
 
 1. **Documents:** run the planned 50-question independent pilot. Nothing measured in-house can replace it.
-2. **Complaints:** score the excluded "Debt or credit management" complaints, and add the left-out-category test to its assessment with a pass mark set first.
+2. **Complaints:** the left-out-category test is proposed for its assessment under the existing 90% mark for out-of-place input, which it fails at 56.1% flagged. Next, score the excluded "Debt or credit management" complaints.
 3. **Images:** detect text in photos before trusting an answer.

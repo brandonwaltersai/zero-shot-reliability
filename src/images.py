@@ -26,6 +26,8 @@ def validate_images(
         raise ValueError("No images provided.")
     if sources is None:
         sources = [f"Image {i + 1}" for i in range(len(images))]
+    if len(sources) != len(images):
+        raise ValueError(f"sources has {len(sources)} entries, images has {len(images)}.")
 
     good_images, good_sources = [], []
     for img, src in zip(images, sources):

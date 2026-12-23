@@ -18,8 +18,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-clip-vit-base-patch32
+          key: hf-clip-vit-base-patch32-patch16
       - name: Install dependencies
-        run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch -c constraints.txt && pip install -r requirements.txt -c constraints.txt
       - name: Run tests
         run: python -m pytest tests/ -v
+      - name: Measure baseline with real CLIP inference
+        run: |
+          python -m src.experiments --json measured.json
+          cat measured.json
+          find ~/.cache/huggingface/hub -path '*refs/main' -exec sh -c 'echo "$1 $(cat "$1")"' _ {} \;

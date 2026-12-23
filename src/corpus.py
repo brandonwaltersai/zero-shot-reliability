@@ -24,6 +24,7 @@ from PIL import Image
 
 TAXONOMY_PATH = Path(__file__).resolve().parents[1] / "corpus" / "taxonomy.json"
 REJECTED_PATH = TAXONOMY_PATH.with_name("rejected.json")
+ACCEPTED_PATH = TAXONOMY_PATH.with_name("accepted.json")
 PARTITIONS = ("development", "calibration", "held_out")
 LICENSE = "https://creativecommons.org/licenses/by/2.0/"
 TABLES = "https://storage.googleapis.com/openimages"
@@ -219,13 +220,8 @@ def check_manifest(rows, taxonomy):
 
 def review_page(name, rows, labels, label=None):
     """Markdown page of numbered thumbnails for one class, linked to the original photos."""
-    in_scope = rows[0]["in_scope"] == "true"
-    others = ", ".join(x for x in labels if not (in_scope and x == label))
-    rule = (
-        f"it does not clearly show: {name}, or it also shows any of: {others}"
-        if in_scope
-        else f"it shows any of: {others}"
-    )
+    others = ", ".join(x for x in labels if x != label)
+    rule = f"it does not clearly show a real {name}, is a drawing, toy or statue, or also shows any of: {others}"
     cells = [
         f'<td><b>{i}</b><br><img width="220" src="{PIXELS_URL.format(**r)}"><br>'
         f'<a href="{html.escape(r["source_url"])}">{html.escape(r["author"])}</a></td>'
@@ -236,8 +232,8 @@ def review_page(name, rows, labels, label=None):
     return head + "<table>\n" + "\n".join(lines) + "\n</table>\n"
 
 
-def write_review(manifest, folder, taxonomy):
-    """Write one review page per class next to each other in `folder`."""
+def write_review(manifest, folder, taxonomy, accepted=()):
+    """Replace the pages in `folder` with one per class that has photos not yet `accepted`."""
     with manifest.open(encoding="utf-8", newline="") as text:
         rows = list(csv.DictReader(text))
     check_manifest(rows, taxonomy)
@@ -247,7 +243,12 @@ def write_review(manifest, folder, taxonomy):
         grouped[row["class"]].append(row)
     labels = [wording[name] for name, group in grouped.items() if group[0]["in_scope"] == "true"]
     folder.mkdir(parents=True, exist_ok=True)
-    for name, group in grouped.items():
+    for old in folder.glob("*.md"):
+        old.unlink()
+    for name, members in grouped.items():
+        group = [r for r in members if r["image_id"] not in accepted]
+        if not group:
+            continue
         page = review_page(name, group, labels, wording.get(name))
         (folder / f"{name.lower().replace(' ', '-')}.md").write_text(page, encoding="utf-8")
 
@@ -278,7 +279,7 @@ def main():
     mode.add_argument("--review", type=Path, help="write review pages for an existing manifest")
     args = parser.parse_args()
     if args.review:
-        write_review(args.review, args.review.parent / "review", load_taxonomy())
+        write_review(args.review, args.review.parent / "review", load_taxonomy(), json.loads(ACCEPTED_PATH.read_text()))
         return
 
     def fetch(subset, image_id):

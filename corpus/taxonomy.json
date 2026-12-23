@@ -10,7 +10,6 @@
  "ancestors": {
   "Cat": ["Carnivore", "Mammal", "Animal"],
   "Dog": ["Carnivore", "Mammal", "Animal"],
-  "Tiger": ["Carnivore", "Mammal", "Animal"],
   "Lion": ["Carnivore", "Mammal", "Animal"],
   "Elephant": ["Mammal", "Animal"],
   "Horse": ["Mammal", "Animal"],
@@ -39,8 +38,6 @@
    "near": ["quiche", "omelette", "pancake", "lasagna", "taco"]},
   {"open_images": "Elephant", "label": "elephant", "synonym": "pachyderm", "broader": "animal",
    "near": ["rhinoceros", "hippopotamus", "tapir", "walrus", "buffalo"]},
-  {"open_images": "Tiger", "label": "tiger", "synonym": "Panthera tigris", "broader": "animal",
-   "near": ["leopard", "jaguar", "cheetah", "lynx", "cougar"]},
   {"open_images": "Lion", "label": "lion", "synonym": "Panthera leo", "broader": "animal",
    "near": ["leopard", "jaguar", "cheetah", "hyena", "cougar"]},
   {"open_images": "Horse", "label": "horse", "synonym": "domestic horse", "broader": "animal",

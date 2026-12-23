@@ -15,6 +15,7 @@ from src.corpus import (
     label_sets,
     load_taxonomy,
     review_page,
+    write_review,
 )
 
 TAXONOMY = load_taxonomy(Path(__file__).resolve().parents[1] / "corpus" / "taxonomy.json")
@@ -144,6 +145,22 @@ def test_review_page_numbers_every_image_and_escapes_author_text(source):
     page = review_page("Cat", rows, ["cat", "car"])
     assert all(f"<b>{i}</b>" in page and r["image_id"] in page for i, r in enumerate(rows, 1))
     assert "<script>" not in page
+
+
+def test_review_pages_show_only_photos_not_yet_accepted(source, tmp_path):
+    rows, _ = source.build()
+    manifest = tmp_path / "manifest.csv"
+    with manifest.open("w", encoding="utf-8", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    (tmp_path / "review").mkdir()
+    (tmp_path / "review" / "old.md").write_text("stale")
+    accepted = [r["image_id"] for r in rows if r["image_id"] != "cat1"]
+    write_review(manifest, tmp_path / "review", SMALL, accepted)
+    assert [p.name for p in (tmp_path / "review").iterdir()] == ["cat.md"]
+    page = (tmp_path / "review" / "cat.md").read_text(encoding="utf-8")
+    assert "cat1" in page and "cat0" not in page
 
 
 def test_near_duplicate_by_another_author_is_excluded(source):

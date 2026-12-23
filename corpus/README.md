@@ -26,7 +26,8 @@ This protocol is written before any CLIP output exists for these images. Class n
 
 - Source: the validation and test splits of [Open Images V7](https://storage.googleapis.com/openimages/web/index.html), using human-verified labels only.
 - An image represents a class only if that class is verified present and no other in-scope class is verified present.
-- A person then checks every selected photo by eye and rejects any that shows another in-scope class. Rejected ids and reasons go in [`rejected.json`](rejected.json), and the next candidate takes the place.
+- A person then checks every selected photo by eye. A photo is rejected if it does not clearly show the real thing it is labelled as, is a drawing, toy or statue, or shows another in-scope class. This applies to out-of-scope photos too.
+- Rejected ids go in [`rejected.json`](rejected.json) and the next candidate takes the place. Photos that passed are in [`accepted.json`](accepted.json). The corpus is frozen only when every photo in the manifest is accepted.
 - Each photographer contributes at most one image. Near-duplicates (difference hash within 6 of 64 bits) are excluded.
 - Images are listed as CC BY 2.0. The manifest records author, title, source and licence. Image files are not redistributed.
 - A class that misses its quota is replaced by the next reserve class in `taxonomy.json`.
@@ -46,3 +47,5 @@ Each class is tested with the ten coarse labels and with five similar alternativ
 ## Change log
 
 - **22 December 2026, before any CLIP run on these images:** the first rule required every other in-scope class to be verified absent. The [first build](https://github.com/brandonwaltersai/zero-shot-reliability/actions/runs/51221204215) found no image that met it for any class, because Open Images verifies only a few labels per image. The rule was replaced with the review by eye above. Targets, classes and quotas did not change.
+- **22 December 2026, before any CLIP run on these images:** first review of 640 photos, 41 rejected. During the review the rule was tightened to exclude artwork and wrong objects from every class.
+- **22 December 2026, before any CLIP run on these images:** tiger was replaced by giraffe, the first reserve. At least 6 of the first 15 tiger photos appeared to show other cats, and only 10 spares existed. This was a judgement from those 15 photos, not a full count of the class.

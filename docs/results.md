@@ -62,10 +62,8 @@ and 2.1× for the elephant, whose starting entropy was very low.
 > differ in completeness as well as granularity, and this experiment cannot
 > separate the two.
 
-**The
-label-sensitivity effect is real but not universal — its size depends on
-how genuinely visually ambiguous the near-miss labels are for the
-specific image, not a fixed property of "adding more labels."**
+**Changing the label set changed confidence on all three images, by very
+different amounts. Three images cannot show why, or how common it is.**
 
 ## 3) Confidently wrong: label set missing the true class
 

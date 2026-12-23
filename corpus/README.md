@@ -1,4 +1,4 @@
-# Evaluation corpus v1 (draft: manifest not built yet)
+# Evaluation corpus v1 (draft: awaiting review by eye)
 
 This protocol is written before any CLIP output exists for these images. Class names, label wording, accepted answers and quotas are in [`taxonomy.json`](taxonomy.json); selection rules are in [`src/corpus.py`](../src/corpus.py).
 

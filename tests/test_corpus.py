@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import io
 from pathlib import Path
@@ -201,3 +202,9 @@ def test_label_sets_keep_or_omit_the_true_class_as_named(name):
     for key, (labels, expected) in sets.items():
         assert len(labels) == len({x.lower() for x in labels}) >= 2
         assert expected and bool(set(labels) & set(expected)) is not key.endswith("omitted")
+
+
+def test_committed_manifest_meets_the_quota_without_leakage():
+    path = Path(__file__).resolve().parents[1] / "corpus" / "manifest.csv"
+    with path.open(encoding="utf-8", newline="") as text:
+        check_manifest(list(csv.DictReader(text)), TAXONOMY)

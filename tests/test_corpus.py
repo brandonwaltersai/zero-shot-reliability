@@ -12,6 +12,7 @@ from src.corpus import (
     Shortfall,
     build,
     check_manifest,
+    corrupted,
     label_sets,
     load_taxonomy,
     review_page,
@@ -241,3 +242,12 @@ def test_committed_manifest_meets_the_quota_without_leakage():
     path = Path(__file__).resolve().parents[1] / "corpus" / "manifest.csv"
     with path.open(encoding="utf-8", newline="") as text:
         check_manifest(list(csv.DictReader(text)), TAXONOMY)
+
+
+def test_corrupted_copies_are_repeatable_and_degraded():
+    clean = Image.open(io.BytesIO(noise("x"))).convert("RGB").resize((448, 300))
+    first, second = corrupted(clean, TAXONOMY["corruptions"]), corrupted(clean, TAXONOMY["corruptions"])
+    assert set(first) == {"blur", "jpeg"}
+    for kind, image in first.items():
+        assert min(image.size) == 224
+        assert image.tobytes() == second[kind].tobytes() != clean.resize(image.size).tobytes()

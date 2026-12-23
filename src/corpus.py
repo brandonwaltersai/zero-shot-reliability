@@ -20,7 +20,7 @@ from itertools import combinations
 from pathlib import Path
 
 import requests
-from PIL import Image
+from PIL import Image, ImageFilter
 
 TAXONOMY_PATH = Path(__file__).resolve().parents[1] / "corpus" / "taxonomy.json"
 REJECTED_PATH = TAXONOMY_PATH.with_name("rejected.json")
@@ -63,6 +63,18 @@ def label_sets(active, name):
         "near_omitted": (list(entry["near"]), [label]),
         "overlap": (coarse + broader, [label, entry["broader"]]),
         "synonym": ([c["synonym"] for c in active], [entry["synonym"]]),
+    }
+
+
+def corrupted(image, settings):
+    """Blurred and heavily compressed copies, made at one fixed size so severity is comparable."""
+    scale = settings["short_side"] / min(image.size)
+    small = image.convert("RGB").resize([round(side * scale) for side in image.size], Image.Resampling.BICUBIC)
+    packed = io.BytesIO()
+    small.save(packed, "JPEG", quality=settings["jpeg_quality"])
+    return {
+        "blur": small.filter(ImageFilter.GaussianBlur(settings["blur_radius"])),
+        "jpeg": Image.open(packed).convert("RGB"),
     }
 
 

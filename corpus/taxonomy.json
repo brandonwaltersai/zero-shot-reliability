@@ -2,6 +2,7 @@
  "version": "1.0.0-draft",
  "seed": "zero-shot-reliability-corpus-v1",
  "near_duplicate_distance": 6,
+ "corruptions": {"short_side": 224, "blur_radius": 4, "jpeg_quality": 10},
  "active_classes": 10,
  "quota": {
   "in_scope": {"development": 10, "calibration": 20, "held_out": 30},

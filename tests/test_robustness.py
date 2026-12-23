@@ -1,8 +1,14 @@
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 from PIL import Image
 
-from src.robustness import TEMPLATES, VIEWS, assess, views
+from src.corpus import load_taxonomy
+from src.robustness import MAIN, TEMPLATES, VIEWS, assess, corpus_photos, predict, views
+from src.scoring import read_manifest
+from src.similarity import load_similarity
 
 LABELS = ["cat", "dog", "car"]
 
@@ -57,3 +63,19 @@ def test_label_order_changes_nothing():
     good = {p["image_id"]: "cat" for p in PHOTOS}
     result = assess(fake({"control": good}), PHOTOS, LABELS, 100.0, LOCK)
     assert result["labels reversed"]["changed_answers"] == 0 and result["labels reversed"]["accuracy_change"] == 0
+
+
+def test_published_accuracy_comes_from_the_saved_similarities():
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    manifest = read_manifest()
+    rows = [r for r in manifest if r["partition"] == "held_out" and r["in_scope"] == "true"]
+    labels, photos = corpus_photos(manifest, load_taxonomy(), rows)
+    data = load_similarity(docs / "robustness.npz")
+    published = json.loads((docs / "robustness.json").read_text())
+    for model, results in published.items():
+        for view in ("control", "blur strong", "wrong name written"):
+            right = 0
+            for p in photos:
+                scores = predict(data["rows"][model][f"{p['image_id']}|{view}"], MAIN, labels, data["scale"][model])
+                right += labels[scores.index(max(scores))] == p["truth"]
+            assert right / len(photos) == pytest.approx(results[view]["accuracy"])

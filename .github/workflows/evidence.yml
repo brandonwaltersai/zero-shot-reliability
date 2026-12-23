@@ -1,0 +1,47 @@
+name: evidence
+
+# Repeats one published measurement by hand. Compare the printed output with the committed file.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: Measurement to repeat
+        type: choice
+        options: [corpus, scores_open, scores_held_out, similarity_open, similarity_held_out, robustness]
+
+permissions:
+  contents: read
+
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-clip-vit-base-patch32-patch16
+      - name: Install dependencies
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch -c constraints.txt && pip install -r requirements.txt -c constraints.txt
+      - name: Run
+        env:
+          STEP: ${{ inputs.step }}
+        run: |
+          mkdir out
+          case "$STEP" in
+            corpus) python -m src.corpus --out out/manifest.csv ;;
+            scores_open) python -m src.scoring --out out/scores_open.csv ;;
+            scores_held_out) python -m src.scoring --held-out --out out/scores_held_out.csv ;;
+            similarity_open) python -m src.similarity --out out/similarity_open.npz ;;
+            similarity_held_out) python -m src.similarity --held-out --out out/similarity_held_out.npz ;;
+            robustness) python -m src.robustness encode --similarity out/robustness.npz ;;
+          esac
+          sha256sum out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.step }}
+          path: out

@@ -94,8 +94,11 @@ def comparisons(jobs):
     }
 
 
-def analyse(data, manifest, taxonomy, partition, keep=0.9):
-    """AUROC of every signal on both comparisons, plus a threshold keeping `keep` of answerable cases."""
+def analyse(data, manifest, taxonomy, partition, keep=0.9, locked=None):
+    """AUROC of every signal on both comparisons, and what one threshold per signal lets through.
+
+    Thresholds keep `keep` of answerable cases, unless `locked` gives them as {model: {signal: threshold}}.
+    """
     jobs = plan(manifest, [r for r in manifest if r["partition"] == partition], taxonomy)
     offered = {label for j in jobs for label in j["labels"]}
     names = [t for t in data["texts"] if t not in offered]
@@ -125,7 +128,8 @@ def analyse(data, manifest, taxonomy, partition, keep=0.9):
                 for name in SIGNALS
             }
         for name in SIGNALS:
-            threshold = keep_threshold([v for c in comparisons(jobs) for v in values[c, name][0]], keep)
+            answerable = [v for c in comparisons(jobs) for v in values[c, name][0]]
+            threshold = locked[model][name] if locked else keep_threshold(answerable, keep)
             for comparison in comparisons(jobs):
                 good, bad = (np.mean(np.asarray(side) >= threshold) for side in values[comparison, name])
                 result[comparison][name] |= {

@@ -38,3 +38,9 @@ The list contains the names of the corpus classes, so it could name the missing 
 ## Held-out use
 
 The held-out photos are scored once, after the calibration temperature, abstention rule and this signal are all locked.
+
+## Amendment, 23 December 2026, before any held-out score existed
+
+The candidate is now **strict vocabulary share**. The original rule selected raw similarity by 0.741 to 0.736 on the calibration photos, a difference within noise, although similarity was worse than confidence on the second comparison. This change was made after seeing the calibration results and approved by the repository owner. The pass marks did not change. Similarity and the open vocabulary are still reported but decide nothing.
+
+All settings are in [`locked_settings.json`](locked_settings.json). The judging code, [`src/final.py`](../src/final.py), was committed with them and rehearsed on the open photos only.

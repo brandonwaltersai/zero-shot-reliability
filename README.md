@@ -2,52 +2,66 @@
 
 ![tests](https://github.com/brandonwaltersai/zero-shot-reliability/actions/workflows/tests.yml/badge.svg)
 
-CLIP zero-shot image classification is only as reliable as the label set
-you hand it. This measures that directly: same image, same model, three
-label sets, and a look at where simple confidence-threshold guardrails
-fail to catch it.
+When can you trust CLIP's answer, and when should the system say "I don't know"? This project measures that on 700 hand-reviewed photos, with rules fixed before the final test and scored once.
 
-## What's here
+## What it found
 
-### `src/zero_shot.py` / `src/compare_models.py`
-Run CLIP (`transformers` pipeline) on an image against a candidate label
-list, and compute confidence-gap and entropy metrics across the *full*
-score distribution — not just the top-1 label, which hides how close the
-model actually was to picking something else.
+Final test: 350 photos the settings had never seen, 50 of them showing none of the offered labels. CLIP ViT-B/32.
 
-### `src/experiments.py`
-Three experiments across **six diverse images** and two CLIP checkpoints
-(not a single cat photo) — model comparison, label sensitivity, and an
-incomplete-label-set failure mode. Every number in `docs/results.md`
-traces to this file. `python -m src.experiments --json out.json` writes every
-score; CI checks real inference against [`docs/baseline.json`](docs/baseline.json)
-using pinned images, model revisions and package versions.
+| Question | Verdict | Result |
+|---|---|---|
+| Can it skip uncertain photos and stay reliable? | **GO** | Errors fell from 15.4% to 1.7% while still answering 83.7% of photos (upper bound 3.6%) |
+| Can it notice a missing answer better than confidence does? | **GO** | AUROC 0.734 against 0.643 when labels are similar |
+| Does rescaling the scores make confidence honest? | **NO-GO** | No reliable gain, and clearly worse when labels are similar |
 
-### `src/selective.py`
-Risk and coverage of an accept/abstain policy. Scope (is the true class in the
-label set?) must be supplied from outside; this does **not** detect it.
+**The GO is narrow.** It covers clear, unobstructed photos without added text, using the ten tested labels. Outside that:
 
-### The findings
-Near-miss labels (e.g. ten overlapping cat-breed terms instead of 12
-broad categories) cut top-1 confidence by 0.18–0.24 on 2 of 3 tested
-subjects — but only 0.03 on the third, so **the effect size
-depends on the image, not a universal law of "more labels = more
-confusion."** Separately: when the true class is missing from the label
-set entirely, the model still returns confident-looking wrong answers —
-one at **80.5% confidence** (a dog photo labeled "airplane") — and the
-default confidence guardrail misses 2 of 3 such cases. Threshold-based
-flagging catches genuine ambiguity; it does not reliably catch an
-incomplete label taxonomy: in these examples the confidence score alone did
-not separate the two failure modes.
+- Writing a wrong word on the photo cut accuracy from 98.7% to 19.7%, and the skip rule still answered.
+- With similar labels, such as "bicycle" and "unicycle", accuracy fell to 74.0%.
+- When the right label was missing and the others were similar, the skip rule still answered 41.7% of the time.
 
-**Full experiment writeup: [`docs/results.md`](docs/results.md).**
+The missing-answer signal beats confidence but still lets about two thirds of those cases through, so it is not a safety control.
 
-## Why this pairing
+## Read more
 
-The other benchmarks in this portfolio isolate one variable at a time to
-show where a convenient default breaks. Here it's "trust the confidence
-score" — true right up until the label set itself is the problem, which
-the confidence score has no way to see.
+| Topic | Document |
+|---|---|
+| Final verdicts | [Final results](docs/final-results.md) |
+| Blur, crops, lighting, covering, written words | [Robustness](docs/robustness-results.md) |
+| Photos, review and rules | [Evaluation corpus](corpus/README.md) |
+| Release decision and limits | [Release readiness](docs/release-readiness.md) |
+| Standard shared with two other projects | [Assurance standard](docs/assurance-standard.md) |
+| Results before the final test | [Calibration](docs/calibration-results.md), [missing answers](docs/missing-answer-results.md) |
+| The original six-image study | [First study](docs/results.md) |
+
+## The original study
+
+The project began with six images and two CLIP models. It found that when the true label is missing, CLIP can still be confident: a dog photo was called "airplane" at **80.5%**, and the default guardrail missed 2 of 3 such cases. It also found that changing the label set changes confidence by very different amounts per image. Those results are preserved in [`docs/results.md`](docs/results.md), and CI checks them against real inference.
+
+## Code
+
+| File | Purpose |
+|---|---|
+| `src/zero_shot.py`, `src/compare_models.py`, `src/experiments.py`, `src/images.py` | CLIP inference and the original study |
+| `src/selective.py` | Score validation, and the original study's risk and coverage |
+| `src/corpus.py` | Builds and checks the photo list |
+| `src/scoring.py`, `src/similarity.py` | Run CLIP on the corpus and save every score |
+| `src/calibration.py`, `src/detection.py` | Calibration, abstention and missing-answer measures |
+| `src/final.py` | Locks the settings and judges the held-out photos |
+| `src/robustness.py` | Changed photos and wording |
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install --index-url https://download.pytorch.org/whl/cpu torch -c constraints.txt
+pip install -r requirements.txt -c constraints.txt
+python -m pytest tests/ -m "not slow"   # no model download
+python -m pytest tests/                 # includes real CLIP inference
+python -m src.final judge               # recomputes the final verdicts from saved scores
+```
+
+The `evidence` workflow repeats any CLIP measurement by hand from the Actions tab.
 
 ## Stack
 
@@ -55,4 +69,4 @@ Python · transformers (CLIP) · PyTorch (CPU) · pandas
 
 ## Author
 
-Brandon Walters — [LinkedIn](https://www.linkedin.com/in/bw172b29208/)
+Brandon Walters: [LinkedIn](https://www.linkedin.com/in/bw172b29208/)

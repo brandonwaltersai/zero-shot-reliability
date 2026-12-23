@@ -1,0 +1,34 @@
+{
+ "clip-vit-base-patch32": {
+  "temperature": 0.2505020531064559,
+  "abstention": {
+   "policy": "entropy",
+   "threshold": 0.9917531963699364
+  },
+  "detector": {
+   "signal": "strict vocabulary share",
+   "thresholds": {
+    "confidence": 0.6251996748707387,
+    "similarity": 0.24040000000000003,
+    "open vocabulary share": 0.029233104088519174,
+    "strict vocabulary share": 0.03444723882011113
+   }
+  }
+ },
+ "clip-vit-base-patch16": {
+  "temperature": 0.4417093603103609,
+  "abstention": {
+   "policy": "entropy",
+   "threshold": 0.8249672778923784
+  },
+  "detector": {
+   "signal": "strict vocabulary share",
+   "thresholds": {
+    "confidence": 0.6443569673292008,
+    "similarity": 0.23484000000000002,
+    "open vocabulary share": 0.029520523739090348,
+    "strict vocabulary share": 0.040628753278137614
+   }
+  }
+ }
+}

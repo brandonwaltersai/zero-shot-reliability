@@ -1,0 +1,358 @@
+{
+ "calibration": {
+  "vocabulary_size": {
+   "open": 590,
+   "strict": 563
+  },
+  "clip-vit-base-patch32": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.674625,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6251996748707387,
+     "answerable_kept": 0.845,
+     "unanswerable_let_through": 0.615
+    },
+    "similarity": {
+     "auroc": 0.7411375,
+     "gain_over_confidence_95": [
+      0.0313990625,
+      0.1053128125
+     ],
+     "threshold": 0.24040000000000003,
+     "answerable_kept": 0.92,
+     "unanswerable_let_through": 0.6
+    },
+    "open vocabulary share": {
+     "auroc": 0.81055,
+     "gain_over_confidence_95": [
+      0.094975,
+      0.183300625
+     ],
+     "threshold": 0.029233104088519174,
+     "answerable_kept": 0.935,
+     "unanswerable_let_through": 0.49
+    },
+    "strict vocabulary share": {
+     "auroc": 0.7357,
+     "gain_over_confidence_95": [
+      0.020575,
+      0.10772562499999999
+     ],
+     "threshold": 0.03444723882011113,
+     "answerable_kept": 0.935,
+     "unanswerable_let_through": 0.65
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9734565217391304,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6251996748707387,
+     "answerable_kept": 0.955,
+     "unanswerable_let_through": 0.2217391304347826
+    },
+    "similarity": {
+     "auroc": 0.9522717391304348,
+     "gain_over_confidence_95": [
+      -0.03658026082286461,
+      -0.006357027848558416
+     ],
+     "threshold": 0.24040000000000003,
+     "answerable_kept": 0.88,
+     "unanswerable_let_through": 0.09565217391304348
+    },
+    "open vocabulary share": {
+     "auroc": 0.981195652173913,
+     "gain_over_confidence_95": [
+      -0.001633435352717016,
+      0.0187422499974261
+     ],
+     "threshold": 0.029233104088519174,
+     "answerable_kept": 0.865,
+     "unanswerable_let_through": 0.008695652173913044
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9686739130434783,
+     "gain_over_confidence_95": [
+      -0.016735882345454582,
+      0.007048822095058305
+     ],
+     "threshold": 0.03444723882011113,
+     "answerable_kept": 0.865,
+     "unanswerable_let_through": 0.013043478260869565
+    }
+   }
+  },
+  "clip-vit-base-patch16": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.731275,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6443569673292008,
+     "answerable_kept": 0.825,
+     "unanswerable_let_through": 0.505
+    },
+    "similarity": {
+     "auroc": 0.7496625,
+     "gain_over_confidence_95": [
+      -0.01328875,
+      0.053363437499999986
+     ],
+     "threshold": 0.23484000000000002,
+     "answerable_kept": 0.91,
+     "unanswerable_let_through": 0.61
+    },
+    "open vocabulary share": {
+     "auroc": 0.8309,
+     "gain_over_confidence_95": [
+      0.065225,
+      0.13875062500000002
+     ],
+     "threshold": 0.029520523739090348,
+     "answerable_kept": 0.925,
+     "unanswerable_let_through": 0.395
+    },
+    "strict vocabulary share": {
+     "auroc": 0.768125,
+     "gain_over_confidence_95": [
+      0.000625,
+      0.07850124999999998
+     ],
+     "threshold": 0.040628753278137614,
+     "answerable_kept": 0.925,
+     "unanswerable_let_through": 0.55
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9844130434782609,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6443569673292008,
+     "answerable_kept": 0.975,
+     "unanswerable_let_through": 0.14782608695652175
+    },
+    "similarity": {
+     "auroc": 0.9519891304347826,
+     "gain_over_confidence_95": [
+      -0.04941822282272593,
+      -0.016842262453323504
+     ],
+     "threshold": 0.23484000000000002,
+     "answerable_kept": 0.89,
+     "unanswerable_let_through": 0.10869565217391304
+    },
+    "open vocabulary share": {
+     "auroc": 0.9771304347826087,
+     "gain_over_confidence_95": [
+      -0.019950412888601037,
+      0.0032945833784138842
+     ],
+     "threshold": 0.029520523739090348,
+     "answerable_kept": 0.875,
+     "unanswerable_let_through": 0.004347826086956522
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9690434782608696,
+     "gain_over_confidence_95": [
+      -0.030742840302336868,
+      -0.002728008500186471
+     ],
+     "threshold": 0.040628753278137614,
+     "answerable_kept": 0.875,
+     "unanswerable_let_through": 0.008695652173913044
+    }
+   }
+  }
+ },
+ "development": {
+  "vocabulary_size": {
+   "open": 590,
+   "strict": 563
+  },
+  "clip-vit-base-patch32": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.6631,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.5501262555216873,
+     "answerable_kept": 0.84,
+     "unanswerable_let_through": 0.73
+    },
+    "similarity": {
+     "auroc": 0.7471,
+     "gain_over_confidence_95": [
+      0.032848749999999996,
+      0.14515124999999998
+     ],
+     "threshold": 0.22348,
+     "answerable_kept": 0.92,
+     "unanswerable_let_through": 0.76
+    },
+    "open vocabulary share": {
+     "auroc": 0.8314,
+     "gain_over_confidence_95": [
+      0.1128,
+      0.23530249999999997
+     ],
+     "threshold": 0.02790229456390367,
+     "answerable_kept": 0.96,
+     "unanswerable_let_through": 0.51
+    },
+    "strict vocabulary share": {
+     "auroc": 0.7571,
+     "gain_over_confidence_95": [
+      0.0369975,
+      0.16410499999999992
+     ],
+     "threshold": 0.029165441258854282,
+     "answerable_kept": 0.96,
+     "unanswerable_let_through": 0.7
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9818333333333333,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.5501262555216873,
+     "answerable_kept": 0.96,
+     "unanswerable_let_through": 0.2
+    },
+    "similarity": {
+     "auroc": 0.9201666666666667,
+     "gain_over_confidence_95": [
+      -0.09126338394271157,
+      -0.032912457912457914
+     ],
+     "threshold": 0.22348,
+     "answerable_kept": 0.88,
+     "unanswerable_let_through": 0.20833333333333334
+    },
+    "open vocabulary share": {
+     "auroc": 0.9928333333333333,
+     "gain_over_confidence_95": [
+      0.0004250627018484162,
+      0.025
+     ],
+     "threshold": 0.02790229456390367,
+     "answerable_kept": 0.84,
+     "unanswerable_let_through": 0.0
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9821666666666666,
+     "gain_over_confidence_95": [
+      -0.014386164274322169,
+      0.014785012123128822
+     ],
+     "threshold": 0.029165441258854282,
+     "answerable_kept": 0.84,
+     "unanswerable_let_through": 0.008333333333333333
+    }
+   }
+  },
+  "clip-vit-base-patch16": {
+   "similar labels": {
+    "confidence": {
+     "auroc": 0.7673,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6042675550954556,
+     "answerable_kept": 0.83,
+     "unanswerable_let_through": 0.58
+    },
+    "similarity": {
+     "auroc": 0.77655,
+     "gain_over_confidence_95": [
+      -0.030403749999999997,
+      0.05710124999999998
+     ],
+     "threshold": 0.227,
+     "answerable_kept": 0.91,
+     "unanswerable_let_through": 0.68
+    },
+    "open vocabulary share": {
+     "auroc": 0.8627,
+     "gain_over_confidence_95": [
+      0.0522,
+      0.14650249999999995
+     ],
+     "threshold": 0.023706559552923577,
+     "answerable_kept": 0.94,
+     "unanswerable_let_through": 0.41
+    },
+    "strict vocabulary share": {
+     "auroc": 0.7967,
+     "gain_over_confidence_95": [
+      -0.0199,
+      0.08820249999999996
+     ],
+     "threshold": 0.0254965789542219,
+     "answerable_kept": 0.96,
+     "unanswerable_let_through": 0.65
+    }
+   },
+   "main labels": {
+    "confidence": {
+     "auroc": 0.9856666666666667,
+     "gain_over_confidence_95": [
+      0.0,
+      0.0
+     ],
+     "threshold": 0.6042675550954556,
+     "answerable_kept": 0.97,
+     "unanswerable_let_through": 0.125
+    },
+    "similarity": {
+     "auroc": 0.9336666666666666,
+     "gain_over_confidence_95": [
+      -0.07872634991496598,
+      -0.02675919117647059
+     ],
+     "threshold": 0.227,
+     "answerable_kept": 0.89,
+     "unanswerable_let_through": 0.13333333333333333
+    },
+    "open vocabulary share": {
+     "auroc": 0.9926666666666667,
+     "gain_over_confidence_95": [
+      -0.009670069404739216,
+      0.026105850994243843
+     ],
+     "threshold": 0.023706559552923577,
+     "answerable_kept": 0.86,
+     "unanswerable_let_through": 0.0
+    },
+    "strict vocabulary share": {
+     "auroc": 0.9830833333333333,
+     "gain_over_confidence_95": [
+      -0.02304456855557757,
+      0.015432261208576995
+     ],
+     "threshold": 0.0254965789542219,
+     "answerable_kept": 0.84,
+     "unanswerable_let_through": 0.008333333333333333
+    }
+   }
+  }
+ }
+}

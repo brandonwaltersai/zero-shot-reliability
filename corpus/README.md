@@ -1,0 +1,43 @@
+# Evaluation corpus v1 (draft: manifest not built yet)
+
+This protocol is written before any CLIP output exists for these images. Class names, label wording, accepted answers and quotas are in [`taxonomy.json`](taxonomy.json); selection rules are in [`src/corpus.py`](../src/corpus.py).
+
+## Questions
+
+1. Do CLIP scores match how often the model is right?
+2. Can a simple abstention rule keep risk low at useful coverage?
+3. Does any signal detect a missing label better than confidence does?
+
+## Acceptance targets, set on 22 December 2026
+
+- **Calibration:** held-out log-loss improves on uncalibrated scores and the 95% bootstrap interval of the difference excludes zero. Brier score and calibration error are also reported.
+- **Selective prediction:** the one-sided 95% upper bound on held-out risk is at most 5%, at coverage of at least 70%. Otherwise the result is NO-GO.
+- **Missing-label detection:** held-out AUROC improves on maximum confidence and the 95% interval of the paired difference excludes zero.
+
+## Partitions
+
+| Partition | In scope (10 classes) | Out of scope (5 classes) | Used for |
+|---|---:|---:|---|
+| Development | 100 | 20 | Writing and debugging evaluation code |
+| Calibration | 200 | 30 | Fitting one temperature per model, choosing thresholds |
+| Held-out | 300 | 50 | One final run, after thresholds are committed |
+
+## Selection rules
+
+- Source: the validation and test splits of [Open Images V7](https://storage.googleapis.com/openimages/web/index.html), using human-verified labels only.
+- An image represents a class only if that class is verified present and every other in-scope class is verified absent, directly or through a parent class. An unlabelled class is never assumed absent.
+- Each photographer contributes at most one image. Near-duplicates (difference hash within 6 of 64 bits) are excluded.
+- Images are listed as CC BY 2.0. The manifest records author, title, source and licence. Image files are not redistributed.
+- A class that misses its quota is replaced by the next reserve class in `taxonomy.json`.
+
+## Label conditions
+
+Each class is tested with the ten coarse labels and with five similar alternatives, each with and without the true label. This separates label similarity from label completeness, which the first experiments mixed. Two further conditions test overlapping broader labels and synonyms.
+
+## Limits
+
+- Open Images lists the licence without guaranteeing it, and the labels can contain errors.
+- The five similar alternatives are not verified absent from each image.
+- CLIP's training data is not public, so it may have seen these photos.
+- 30 held-out images per class is too few for class-level claims.
+- Requiring verified absence may favour images that are easier than typical ones.

@@ -39,6 +39,15 @@ def test_verdicts_follow_the_written_pass_marks(open_data):
     assert evaluate(*open_data, strict, "calibration")[PRIMARY]["verdicts"]["abstention"] == "NO-GO"
 
 
+def test_no_qualifying_rule_is_locked_and_judged_as_no_go(open_data, monkeypatch):
+    monkeypatch.setattr("src.final.MIN_COVERAGE", 1.0)
+    lock = build_lock(*open_data)
+    assert lock[PRIMARY]["abstention"] is None
+    result = evaluate(*open_data, lock, "calibration")[PRIMARY]
+    assert result["abstention"] is None and result["verdicts"]["abstention"] == "NO-GO"
+    assert result["verdicts"]["calibration"] == "GO"
+
+
 def test_locked_thresholds_are_used_not_refitted(open_data):
     lock = build_lock(*open_data)
     detection = evaluate(*open_data, lock, "development")[PRIMARY]["detection"]["similar labels"]

@@ -25,14 +25,15 @@ MAX_RISK, MIN_COVERAGE = 0.05, 0.70
 
 
 def build_lock(scores, similarity, manifest, taxonomy):
-    """Every setting per model, chosen on the calibration photos."""
+    """Every setting per model, chosen on the calibration photos; no qualifying rule is stored as None."""
     detection = analyse(similarity, manifest, taxonomy, "calibration")
     lock = {}
     for model in MODELS:
         settings = choose_settings(scores, model, MAX_RISK, MIN_COVERAGE)
+        policy = settings["policy"]
         lock[model] = {
             "temperature": settings["temperature"],
-            "abstention": {k: settings["policy"][k] for k in ("policy", "threshold")},
+            "abstention": policy and {k: policy[k] for k in ("policy", "threshold")},
             "detector": {
                 "signal": DETECTOR,
                 "thresholds": {name: v["threshold"] for name, v in detection[model]["similar labels"].items()},
@@ -62,11 +63,12 @@ def evaluate(scores, similarity, manifest, taxonomy, lock, partition):
         calibration = {k: summarize(rows, temperature) for k, rows in groups.items()}
         everything = [c for c in mine if c["condition"] == "coarse_complete"]
         scaled = [{**c, "scores": rescale(c["scores"], temperature)} for c in everything]
-        abstention = selective_result(scaled, rule["policy"], rule["threshold"])
+        abstention = selective_result(scaled, rule["policy"], rule["threshold"]) if rule else None
         gain = {k: detection[model][k][DETECTOR]["gain_over_confidence_95"] for k in ("similar labels", "main labels")}
         passed = {
             "calibration": calibration["coarse_complete"]["log_loss_change_95"][1] < 0,
-            "abstention": abstention["accepted"] > 0
+            "abstention": abstention is not None
+            and abstention["accepted"] > 0
             and abstention["risk_upper_95"] <= MAX_RISK
             and abstention["coverage"] >= MIN_COVERAGE,
             "missing_answer_detection": gain["similar labels"][0] > 0 and gain["main labels"][1] >= 0,

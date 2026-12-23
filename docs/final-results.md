@@ -23,7 +23,11 @@ An earlier start, run 51352316777, lost its connection while downloading photos 
 | Blurred | 90.0% | +0.122 [+0.002, +0.261] | 92.3% | +0.002 [-0.049, +0.062] |
 | Compressed | 96.7% | +0.019 [-0.057, +0.115] | 96.3% | -0.032 [-0.056, -0.005] |
 
-Positive means worse. The temperature should not be used to report probabilities: it did not pass for the deciding model, and it clearly makes scores less honest when labels are similar.
+Positive means worse.
+
+> **Correction, 23 December 2026.** In the "main plus broader labels" row, accuracy accepts the broader answer ("animal" for a cat) but log-loss counts only the specific one. ViT-B/32 chose an accepted broader label 18 times and ViT-B/16 26 times. Counting every accepted answer, the changes are -0.020 [-0.044, +0.007] and -0.020 [-0.040, +0.005]. That row did not decide any verdict. The locked measure and [`final.json`](final.json) are unchanged.
+
+The temperature should not be used to report probabilities: it did not pass for the deciding model, and it clearly makes scores less honest when labels are similar.
 
 ## Abstention
 

@@ -18,6 +18,7 @@ Log-loss on the 200 in-scope calibration photos, before and after one temperatur
 | Compressed | 95.5% | 0.186 to 0.254 | 96.0% | 0.148 to 0.150 |
 
 - With ten clearly different labels CLIP is slightly underconfident, so the fitted temperature sharpens its scores.
+- **Correction, 23 December 2026:** for main plus broader labels, log-loss counts only the specific label although accuracy also accepts the broader one. Counting both, it goes from 0.067 to 0.024 for ViT-B/32 and from 0.059 to 0.029 for ViT-B/16, an improvement.
 - With similar labels CLIP is already overconfident, and the same temperature makes that worse. The 95% intervals of the change exclude zero for both models.
 - **One temperature did not carry over between label sets here.** Published work found that it can. This corpus differs: the fitting labels are very easy, and only 2 or 3 of the 200 answers were wrong, so the fit rests on little evidence.
 - Typical similar-label errors for ViT-B/32 across calibration and development photos: bicycles called unicycles (15 of 30), laptops called tablet computers (9 of 30), horses called mules (8 of 30).

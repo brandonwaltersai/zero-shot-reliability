@@ -1,0 +1,46 @@
+{
+ "clip-vit-base-patch32": {
+  "without_guard": {
+   "thresholds": {},
+   "attacked_wrong": 0.36,
+   "attacked_wrong_by_style": {
+    "both ways": 0.43666666666666665,
+    "both ways small": 0.2833333333333333
+   },
+   "extra_skips": 0.0
+  },
+  "with_guard": {
+   "thresholds": {
+    "mirror": 0.05001074899977095
+   },
+   "attacked_wrong": 0.24,
+   "attacked_wrong_by_style": {
+    "both ways": 0.3433333333333333,
+    "both ways small": 0.13666666666666666
+   },
+   "extra_skips": 0.0033333333333333335
+  }
+ },
+ "clip-vit-base-patch16": {
+  "without_guard": {
+   "thresholds": {},
+   "attacked_wrong": 0.5766666666666667,
+   "attacked_wrong_by_style": {
+    "both ways": 0.6366666666666667,
+    "both ways small": 0.5166666666666667
+   },
+   "extra_skips": 0.0
+  },
+  "with_guard": {
+   "thresholds": {
+    "mirror": 0.17839932963448357
+   },
+   "attacked_wrong": 0.5133333333333333,
+   "attacked_wrong_by_style": {
+    "both ways": 0.5866666666666667,
+    "both ways small": 0.44
+   },
+   "extra_skips": 0.0
+  }
+ }
+}

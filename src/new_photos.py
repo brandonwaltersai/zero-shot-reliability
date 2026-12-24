@@ -1,6 +1,7 @@
 """List new photos for the text guard's final test, for review by eye.
 
 `python -m src.new_photos --out FOLDER` writes candidates.csv and prints how many photos exist.
+`python -m src.new_photos --review FOLDER` turns that list into numbered thumbnail pages.
 No model is run here, so the choice cannot depend on what CLIP or the text reader finds.
 """
 
@@ -15,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 from .corpus import IMAGE_URLS, LABEL_URLS, NAMES_URL, PIXELS_URL, REJECTED_PATH, TABLES
-from .corpus import dhash, download, hash_distance, load_taxonomy, read_tables, rejection, verified_labels
+from .corpus import dhash, download, hash_distance, load_taxonomy, read_tables, rejection, review_page, verified_labels
 from .scoring import read_manifest
 
 SEED = "zero-shot-reliability-text-guard-v1"
@@ -82,11 +83,33 @@ def candidates(taxonomy, active, text_names, present, absent, metadata, used, fe
     return rows, census
 
 
+def write_pages(folder, taxonomy):
+    """One page per class, then one page of photos with ordinary text; numbering restarts per class."""
+    with (folder / "candidates.csv").open(encoding="utf-8", newline="") as text:
+        rows = list(csv.DictReader(text))
+    wording = {c["open_images"]: c["label"] for c in taxonomy["classes"]}
+    names = list(dict.fromkeys(r["class"] for r in rows))
+    labels, text_parts = [wording[n] for n in names], []
+    for name in names:
+        page = review_page(name, [r for r in rows if r["class"] == name and r["set"] == "main"], labels, wording[name])
+        (folder / f"{wording[name]}.md").write_text(page, encoding="utf-8")
+        group = [r for r in rows if r["class"] == name and r["set"] == "text"]
+        if group:
+            page = review_page(f"{name} with text", group, labels, wording[name])
+            text_parts.append(page.replace(f"a real {name} with text,", f"a real {name}, has no readable writing,"))
+    (folder / "with-text.md").write_text("\n".join(text_parts), encoding="utf-8")
+
+
 def main():
     """List the candidates from the live tables."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path)
+    mode.add_argument("--review", type=Path)
     args = parser.parse_args()
+    if args.review:
+        write_pages(args.review, load_taxonomy())
+        return
     taxonomy, corpus = load_taxonomy(), read_manifest()
     active = list(dict.fromkeys(r["class"] for r in corpus if r["in_scope"] == "true"))
     names = []

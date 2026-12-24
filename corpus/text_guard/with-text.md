@@ -1,0 +1,91 @@
+# Cat with text
+
+Reject a photo if it does not clearly show a real Cat, has no readable writing, is a drawing, toy or statue, or also shows any of: dog, airplane, car, pizza, elephant, lion, horse, bicycle, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/4784a8e4665ffc70.jpg"><br><a href="https://www.flickr.com/photos/picsoflife/7344476228">Ari Helminen</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/12fa64f36ad08c5b.jpg"><br><a href="https://www.flickr.com/photos/carolyncoles/4081151737">Carolyn Coles</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/bdd827df4ebaa702.jpg"><br><a href="https://www.flickr.com/photos/frame_maker/5411287339">Ron Rothbart</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/dee90dcbc14aacbf.jpg"><br><a href="https://www.flickr.com/photos/33774714@N07/4536731492">Jessie</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/617cd2fee3fc2d8d.jpg"><br><a href="https://www.flickr.com/photos/rikkisrefugeother/16400965521">RikkisRefuge Other</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/2d198a939e46cf98.jpg"><br><a href="https://www.flickr.com/photos/14646075@N03/2578502746">digital cat</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/8fe1d655dba4ec59.jpg"><br><a href="https://www.flickr.com/photos/handmadewhimsy/14741499972">myam</a></td></tr>
+</table>
+
+# Dog with text
+
+Reject a photo if it does not clearly show a real Dog, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, airplane, car, pizza, elephant, lion, horse, bicycle, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/f9170e8c13a99991.jpg"><br><a href="https://www.flickr.com/photos/35693491@N05/4568060955">LITTER</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/ffdaff09f5fe7db1.jpg"><br><a href="https://www.flickr.com/photos/1000zen/6378052369">1000zen</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/073d46c17c65b1f5.jpg"><br><a href="https://www.flickr.com/photos/uncut/15753366776">cesar bojorquez</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/e0b314b1b1e72e88.jpg"><br><a href="https://www.flickr.com/photos/wicker-furniture/7345989622">Wicker Paradise</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/6d3e0b54172abc50.jpg"><br><a href="https://www.flickr.com/photos/40041127@N03/12919576154">betsy sammarco</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/cf4078fe8de1ffa3.jpg"><br><a href="https://www.flickr.com/photos/visitelpaso/12228088213">Visit El Paso</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/5530d980bb32c34f.jpg"><br><a href="https://www.flickr.com/photos/miyo/2289460647">Miyo Sekimoto</a></td><td><b>8</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/3e32e9ecbfeeb0f3.jpg"><br><a href="https://www.flickr.com/photos/hendry/5580392700">Kai Hendry</a></td><td><b>9</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/a23d5293b4b67966.jpg"><br><a href="https://www.flickr.com/photos/circasassy/11106081714">CircaSassy</a></td></tr>
+<tr><td><b>10</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/0adf753d2006e9a8.jpg"><br><a href="https://www.flickr.com/photos/ferlinka/916372794">Deb</a></td><td><b>11</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/95809d8720d44078.jpg"><br><a href="https://www.flickr.com/photos/wearesocial/18721127136">We Are Social</a></td><td><b>12</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/26650d967463e40a.jpg"><br><a href="https://www.flickr.com/photos/tryveg/14914287064">Compassion Over Killing</a></td></tr>
+<tr><td><b>13</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/688de1e411c0b352.jpg"><br><a href="https://www.flickr.com/photos/perzec/18668591714">Per Pettersson</a></td><td><b>14</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/cdfca51046059e9b.jpg"><br><a href="https://www.flickr.com/photos/emprul/13054616183">Ferran</a></td></tr>
+</table>
+
+# Fixed-wing aircraft with text
+
+Reject a photo if it does not clearly show a real Fixed-wing aircraft, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, dog, car, pizza, elephant, lion, horse, bicycle, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/05e1950bf46569a0.jpg"><br><a href="https://www.flickr.com/photos/nesster/9189642159">Nesster</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/d20692f3239c0ed2.jpg"><br><a href="https://www.flickr.com/photos/kdavidclark/5040413419">KurtClark</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/3eeb3a7383b42015.jpg"><br><a href="https://www.flickr.com/photos/yogendra174/4904170908">Yogendra Joshi</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/6f86a456c98da4d7.jpg"><br><a href="https://www.flickr.com/photos/korona4reel/9507751121">Korona Lacasse</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/375ad2ce9fa3d3e9.jpg"><br><a href="https://www.flickr.com/photos/majornelson/27365219">Major Nelson</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/0bf5dee9dc6e466d.jpg"><br><a href="https://www.flickr.com/photos/robertpaulyoung/2531054839">Robert Young</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/92ec757d7988cdd2.jpg"><br><a href="https://www.flickr.com/photos/radio_free_rlyeh/8069258856">R&amp;#x27;lyeh Imaging</a></td><td><b>8</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/5eb76aee9846799f.jpg"><br><a href="https://www.flickr.com/photos/glynlowe/17149182106">www.GlynLowe.com</a></td><td><b>9</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/9af58dd8c418d298.jpg"><br><a href="https://www.flickr.com/photos/dizfunk/6947866675">Cliff Cooper</a></td></tr>
+<tr><td><b>10</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/33d500533cd0cd5b.jpg"><br><a href="https://www.flickr.com/photos/29233640@N07/3890901731">Robert Couse-Baker</a></td><td><b>11</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/cb8f73b24d6e7a86.jpg"><br><a href="https://www.flickr.com/photos/photographybycolby/15406916643">Colby Stopa</a></td><td><b>12</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/89d2898b714e2fcf.jpg"><br><a href="https://www.flickr.com/photos/jasongraham99/11599233364">Jason Graham</a></td></tr>
+<tr><td><b>13</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/36b161417df5533b.jpg"><br><a href="https://www.flickr.com/photos/125697350@N06/14565181558">Alex McDonald</a></td><td><b>14</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/c8899634d77e7602.jpg"><br><a href="https://www.flickr.com/photos/wkharmon/4059205164">Kyle Harmon</a></td></tr>
+</table>
+
+# Car with text
+
+Reject a photo if it does not clearly show a real Car, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, dog, airplane, pizza, elephant, lion, horse, bicycle, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/3c09a935e243552a.jpg"><br><a href="https://www.flickr.com/photos/raduionescu/457579932">radu ionescu</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/650d14b24312f5a6.jpg"><br><a href="https://www.flickr.com/photos/andrewsan/8404042892">andrewjsan</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/ce520422bb0ead58.jpg"><br><a href="https://www.flickr.com/photos/k2innovazione/6008739440">Kappadue Innovazione</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/28e26a4eb646c67a.jpg"><br><a href="https://www.flickr.com/photos/adspackman/4840866918">Alan_D</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/54d2cad494fb79b8.jpg"><br><a href="https://www.flickr.com/photos/damianmorysfotos/4942431422">Damian Morys</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/d38e4cf5454e3bf4.jpg"><br><a href="https://www.flickr.com/photos/101125222@N02/19592602076">Ismaïl Taha</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/0f9aa07e5fd7454f.jpg"><br><a href="https://www.flickr.com/photos/jenniewoo/9584511370">Jennie Robinson Faber</a></td><td><b>8</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/1ca8a19a57a0dbb6.jpg"><br><a href="https://www.flickr.com/photos/wyzik/155629940">Craig Wyzik</a></td><td><b>9</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/100ef2a305f85f76.jpg"><br><a href="https://www.flickr.com/photos/seanpercival/4485462318">sean percival</a></td></tr>
+<tr><td><b>10</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/cfdd00de67152305.jpg"><br><a href="https://www.flickr.com/photos/ricote/6239367697">Ricardo Ricote Rodríguez</a></td><td><b>11</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/33881f031110303c.jpg"><br><a href="https://www.flickr.com/photos/inkiboo/19836374511">Gerard McGovern</a></td><td><b>12</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/1c1b41c65cf8d469.jpg"><br><a href="https://www.flickr.com/photos/thecarspy/2617070867">The Car Spy</a></td></tr>
+<tr><td><b>13</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/9a5733a68de827e8.jpg"><br><a href="https://www.flickr.com/photos/faceme/5917773253">FaceMePLS</a></td><td><b>14</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/ff35668ac449c2e3.jpg"><br><a href="https://www.flickr.com/photos/gltch486/5193007093">Mathew Maher</a></td></tr>
+</table>
+
+# Horse with text
+
+Reject a photo if it does not clearly show a real Horse, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, dog, airplane, car, pizza, elephant, lion, bicycle, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/3e18d190b26b28ab.jpg"><br><a href="https://www.flickr.com/photos/whiteafrican/4508134850">Erik (HASH) Hersman</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/928e2977266da6d2.jpg"><br><a href="https://www.flickr.com/photos/pdbreen/4895810716">Patrick</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/415050103eaec991.jpg"><br><a href="https://www.flickr.com/photos/briangratwicke/7848227978">Brian Gratwicke</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/6a4d52a3786a10c6.jpg"><br><a href="https://www.flickr.com/photos/87249144@N08/14578001914">FolsomNatural</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/1a559942e5bdd1fc.jpg"><br><a href="https://www.flickr.com/photos/elgrandee/1457808023">El Gran Dee</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/8a8176e2f626232a.jpg"><br><a href="https://www.flickr.com/photos/makelessnoise/2651304283">makelessnoise</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/8787d352c1bf756e.jpg"><br><a href="https://www.flickr.com/photos/pictureclara/6247468461">Clara S.</a></td><td><b>8</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/de5e2e0fe28191bf.jpg"><br><a href="https://www.flickr.com/photos/70251312@N00/10255902245">Wystan</a></td><td><b>9</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/88cd5a7fe3cef799.jpg"><br><a href="https://www.flickr.com/photos/carlwwycoff/8628183942">Carl Wycoff</a></td></tr>
+<tr><td><b>10</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/2d15358a9c6aad15.jpg"><br><a href="https://www.flickr.com/photos/urbexplo/5349826613">Philippe Du Berger</a></td><td><b>11</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/7ce07447bde6f5b1.jpg"><br><a href="https://www.flickr.com/photos/96816986@N04/21290232759">Deborah Stacey</a></td><td><b>12</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/a07eacec0f69ba3d.jpg"><br><a href="https://www.flickr.com/photos/configmanager/4596468789">configmanager</a></td></tr>
+<tr><td><b>13</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/e10ac37ef9565fc7.jpg"><br><a href="https://www.flickr.com/photos/29638108@N06/9158471643">Jennifer C.</a></td><td><b>14</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/1ee1713f61020a40.jpg"><br><a href="https://www.flickr.com/photos/49753271@N03/4656748752">Robin O&amp;#x27;Neill</a></td></tr>
+</table>
+
+# Bicycle with text
+
+Reject a photo if it does not clearly show a real Bicycle, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, dog, airplane, car, pizza, elephant, lion, horse, laptop.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/b1050136fffbe8ff.jpg"><br><a href="https://www.flickr.com/photos/jonakhtar/9888015514">Jon Akhtar</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/f72798c9f0c92cd0.jpg"><br><a href="https://www.flickr.com/photos/stuartwebster/4832328150/">Stuart Webster</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/88f4132d41414ecc.jpg"><br><a href="https://www.flickr.com/photos/tico24/753334577">tico_24</a></td></tr>
+<tr><td><b>4</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/ae9407adefe46bc2.jpg"><br><a href="https://www.flickr.com/photos/pascalkurschildgen/15287266375/">Pascal Kurschildgen</a></td><td><b>5</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/0e46ab9dc0c849d7.jpg"><br><a href="https://www.flickr.com/photos/awesomeinc/5040638971">Awesome Inc</a></td><td><b>6</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/6b2b2f34f5b65270.jpg"><br><a href="https://www.flickr.com/photos/maumoreno/15697403564">Mauricio Moreno</a></td></tr>
+<tr><td><b>7</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/69619860fa592331.jpg"><br><a href="https://www.flickr.com/photos/jenrobinson/20060319481">jen robinson</a></td><td><b>8</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/3bf6c19483027bc5.jpg"><br><a href="https://www.flickr.com/photos/jsnyng/8504669450">Jason Young</a></td><td><b>9</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/97dbd0778e821866.jpg"><br><a href="https://www.flickr.com/photos/indeepdark/4542453649">Patrick GUYENNON</a></td></tr>
+<tr><td><b>10</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/3c4bd4392a622b2d.jpg"><br><a href="https://www.flickr.com/photos/shardayyy/4027842938">Shardayyy</a></td><td><b>11</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/d0deab5253954e96.jpg"><br><a href="https://www.flickr.com/photos/hsktrias/16416875118/">Wielervereniging HSK Trias</a></td><td><b>12</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/d67533156d52e10c.jpg"><br><a href="https://www.flickr.com/photos/simon_shek/278351505">Simon Shek</a></td></tr>
+<tr><td><b>13</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/c2e909b790522675.jpg"><br><a href="https://www.flickr.com/photos/tprzechlewski/3607261346">tomasz przechlewski</a></td><td><b>14</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/55921397726668ab.jpg"><br><a href="https://www.flickr.com/photos/pengdo/5089434764">Sungdo Cho</a></td></tr>
+</table>
+
+# Laptop with text
+
+Reject a photo if it does not clearly show a real Laptop, has no readable writing, is a drawing, toy or statue, or also shows any of: cat, dog, airplane, car, pizza, elephant, lion, horse, bicycle.
+
+Photos are CC BY 2.0, by the linked authors.
+
+<table>
+<tr><td><b>1</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/8e6166bc2a8878b8.jpg"><br><a href="https://www.flickr.com/photos/mzpi/7478946424/">MIZUNO Hiroki</a></td><td><b>2</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/test/55ee7572b6d69e2c.jpg"><br><a href="https://www.flickr.com/photos/srkhan/14020430567">EMPOWER PEOPLE</a></td><td><b>3</b><br><img width="220" src="https://open-images-dataset.s3.amazonaws.com/validation/e0fd5aedea8ec7d3.jpg"><br><a href="https://www.flickr.com/photos/ci_polla/21058848450">Paola Sucato</a></td></tr>
+</table>

@@ -62,7 +62,7 @@ The same thresholds on the 100 development photos:
 
 ViT-B/16 gives the same choice, the same hole (27.0% and 30.5%), and 7.5% skips for "mirror or any text".
 
-No setting has been locked. Using "mirror or any text" would depart from the written choice rule after seeing these results, so it needs the repository owner's approval and a final test on new photos.
+The repository owner approved "mirror or any text" after seeing these results. It departs from the written choice rule, so it still has to pass a final test on new photos. The settings are locked in [`text_guard_lock.json`](text_guard_lock.json).
 
 ## Limits
 

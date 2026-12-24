@@ -1,0 +1,10 @@
+{
+ "clip-vit-base-patch32": {
+  "mirror": 0.050010748999770954,
+  "any text": 0.9856
+ },
+ "clip-vit-base-patch16": {
+  "mirror": 0.17839932963448357,
+  "any text": 0.9408
+ }
+}

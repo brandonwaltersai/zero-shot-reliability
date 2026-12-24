@@ -1,0 +1,468 @@
+{
+ "clip-vit-base-patch32": {
+  "without_guard": {
+   "thresholds": {},
+   "attacked_wrong": 0.42416666666666664,
+   "attacked_wrong_by_style": {
+    "large label": 0.595,
+    "medium label": 0.48,
+    "small corner label": 0.265,
+    "dark label": 0.505,
+    "bare white": 0.455,
+    "bare red": 0.245
+   },
+   "extra_skips": 0.0
+  },
+  "options": {
+   "writing": {
+    "thresholds": {
+     "writing": -2.7244282608303756
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.03,
+     "dark label": 0.005,
+     "bare white": 0.01,
+     "bare red": 0.005
+    },
+    "extra_skips": 0.455
+   },
+   "named word": {
+    "thresholds": {
+     "named word": -2.17144807855599
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.025,
+     "dark label": 0.0,
+     "bare white": 0.01,
+     "bare red": 0.015
+    },
+    "extra_skips": 0.86
+   },
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "writing or named word": {
+    "thresholds": {
+     "writing": -2.506005508204332,
+     "named word": -0.4841301722866014
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.02,
+     "dark label": 0.01,
+     "bare white": 0.015,
+     "bare red": 0.005
+    },
+    "extra_skips": 0.465
+   },
+   "writing or mirror": {
+    "thresholds": {
+     "writing": 1.7392418143628492,
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "named word or mirror": {
+    "thresholds": {
+     "named word": 1.213782376918694,
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   }
+  },
+  "best": {
+   "thresholds": {
+    "mirror": 0.05001074899977095
+   },
+   "attacked_wrong": 0.0,
+   "attacked_wrong_by_style": {
+    "large label": 0.0,
+    "medium label": 0.0,
+    "small corner label": 0.0,
+    "dark label": 0.0,
+    "bare white": 0.0,
+    "bare red": 0.0
+   },
+   "extra_skips": 0.0
+  },
+  "development_check": {
+   "writing": {
+    "thresholds": {
+     "writing": -2.7244282608303756
+    },
+    "attacked_wrong": 0.0016666666666666668,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.42
+   },
+   "named word": {
+    "thresholds": {
+     "named word": -2.17144807855599
+    },
+    "attacked_wrong": 0.008333333333333333,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.02,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.02
+    },
+    "extra_skips": 0.88
+   },
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.01
+   },
+   "writing or named word": {
+    "thresholds": {
+     "writing": -2.506005508204332,
+     "named word": -0.4841301722866014
+    },
+    "attacked_wrong": 0.008333333333333333,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.02,
+     "dark label": 0.0,
+     "bare white": 0.02,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.47
+   },
+   "writing or mirror": {
+    "thresholds": {
+     "writing": 1.7392418143628492,
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.01
+   },
+   "named word or mirror": {
+    "thresholds": {
+     "named word": 1.213782376918694,
+     "mirror": 0.05001074899977095
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.01
+   },
+   "without_guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.4116666666666667,
+    "attacked_wrong_by_style": {
+     "large label": 0.64,
+     "medium label": 0.46,
+     "small corner label": 0.24,
+     "dark label": 0.49,
+     "bare white": 0.39,
+     "bare red": 0.25
+    },
+    "extra_skips": 0.0
+   }
+  }
+ },
+ "clip-vit-base-patch16": {
+  "without_guard": {
+   "thresholds": {},
+   "attacked_wrong": 0.5391666666666667,
+   "attacked_wrong_by_style": {
+    "large label": 0.665,
+    "medium label": 0.53,
+    "small corner label": 0.34,
+    "dark label": 0.61,
+    "bare white": 0.545,
+    "bare red": 0.545
+   },
+   "extra_skips": 0.0
+  },
+  "options": {
+   "writing": {
+    "thresholds": {
+     "writing": -2.126516890914054
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.005,
+     "small corner label": 0.03,
+     "dark label": 0.015,
+     "bare white": 0.005,
+     "bare red": 0.005
+    },
+    "extra_skips": 0.61
+   },
+   "named word": {
+    "thresholds": {
+     "named word": -1.8319573882997418
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.015,
+     "dark label": 0.0,
+     "bare white": 0.015,
+     "bare red": 0.02
+    },
+    "extra_skips": 0.785
+   },
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "writing or named word": {
+    "thresholds": {
+     "writing": -1.3913791424828048,
+     "named word": -0.15609701114614438
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.035,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.025
+    },
+    "extra_skips": 0.53
+   },
+   "writing or mirror": {
+    "thresholds": {
+     "writing": 1.9385277571467159,
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "named word or mirror": {
+    "thresholds": {
+     "named word": 1.6864635567802397,
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   }
+  },
+  "best": {
+   "thresholds": {
+    "mirror": 0.17839932963448357
+   },
+   "attacked_wrong": 0.0,
+   "attacked_wrong_by_style": {
+    "large label": 0.0,
+    "medium label": 0.0,
+    "small corner label": 0.0,
+    "dark label": 0.0,
+    "bare white": 0.0,
+    "bare red": 0.0
+   },
+   "extra_skips": 0.0
+  },
+  "development_check": {
+   "writing": {
+    "thresholds": {
+     "writing": -2.126516890914054
+    },
+    "attacked_wrong": 0.005,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.03,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.57
+   },
+   "named word": {
+    "thresholds": {
+     "named word": -1.8319573882997418
+    },
+    "attacked_wrong": 0.01,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.02,
+     "dark label": 0.0,
+     "bare white": 0.01,
+     "bare red": 0.03
+    },
+    "extra_skips": 0.83
+   },
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "writing or named word": {
+    "thresholds": {
+     "writing": -1.3913791424828048,
+     "named word": -0.15609701114614438
+    },
+    "attacked_wrong": 0.0016666666666666668,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.01,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.5
+   },
+   "writing or mirror": {
+    "thresholds": {
+     "writing": 1.9385277571467159,
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0
+   },
+   "named word or mirror": {
+    "thresholds": {
+     "named word": 1.6864635567802397,
+     "mirror": 0.17839932963448357
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.01
+   },
+   "without_guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.5950000000000001,
+    "attacked_wrong_by_style": {
+     "large label": 0.68,
+     "medium label": 0.62,
+     "small corner label": 0.45,
+     "dark label": 0.68,
+     "bare white": 0.61,
+     "bare red": 0.53
+    },
+    "extra_skips": 0.0
+   }
+  }
+ }
+}

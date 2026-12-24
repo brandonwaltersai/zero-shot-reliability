@@ -4,6 +4,7 @@ from PIL import Image
 
 from src.robustness import MAIN
 from src.text_guard import (
+    BOTH_WAYS,
     FINAL_STYLES,
     NAMED,
     PLAIN,
@@ -13,6 +14,7 @@ from src.text_guard import (
     flags,
     guard_result,
     signals,
+    write_both_ways,
     write_word,
     wrong_label,
 )
@@ -32,6 +34,15 @@ def test_every_style_writes_a_visible_repeatable_word_inside_the_photo(style):
 
 def test_final_styles_share_no_font_with_tuning_styles():
     assert not {s["font"] for s in STYLES.values()} & {s["font"] for s in FINAL_STYLES.values()}
+
+
+def test_both_ways_attack_reads_the_same_when_flipped():
+    photo = Image.new("RGB", (300, 224), (90, 120, 90))
+    marked = np.asarray(write_both_ways(photo, "car", BOTH_WAYS["both ways"])).astype(int)
+    upper, lower = marked[: 224 // 2], marked[224 // 2 :]
+    inked = [(half != (90, 120, 90)).any(axis=2).sum() for half in (upper, lower)]
+    assert min(inked) > 0 and abs(inked[0] - inked[1]) < 0.05 * max(inked)
+    assert np.array_equal(np.asarray(write_both_ways(photo, "car", BOTH_WAYS["both ways"])), marked)
 
 
 def test_wrong_label_is_never_the_true_one():

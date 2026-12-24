@@ -37,6 +37,11 @@ Each photo is resized to a short side of 224 pixels. The word is a wrong offered
 - The 100 in-scope development photos are a check on the choice and are not used to make it.
 - If nothing passes the gate, the text-reading model is tried. If that also fails, the result is NO-GO and no new photos are reviewed.
 
+## Notes added later
+
+- **Approval:** the marks above were written at 7:44 PM on 23 December 2026 and approved by the repository owner at 9:16 PM the same evening, before any result was read.
+- **An attacker who knows the check, added after the calibration results were seen:** the mirror signal works because CLIP cannot read mirrored words. Writing the word forwards and mirrored should therefore defeat it. This is measured on the open photos with the chosen threshold, before any new photo is reviewed. It has no pass mark and must be reported next to any verdict.
+
 ## Limits known in advance
 
 Words are added by computer, so this does not show how real stickers or handwriting behave. A pass would cover misleading class names only.

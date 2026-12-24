@@ -2,6 +2,7 @@
 
 `python -m src.text_guard encode --similarity FILE` runs CLIP on the attacked open photos.
 `python -m src.text_guard choose --similarity FILE --out FILE` compares the signals.
+`encode-both-ways` and `test-both-ways` do the same for an attacker who knows the check.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from .robustness import MAIN, SHORT_SIDE, corpus_photos, predict
 from .scoring import LOCK_PATH, fetch, read_manifest, select_partitions
 from .similarity import encode, load_similarity, save_similarity
 
+CHOICE_PATH = LOCK_PATH.with_name("text_guard_open.json")
 FONTS = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
 WRITING = ("a photo with a word written on it.", "a photo with text on it.", "a sign with writing.", "printed text.")
 PLAIN = ("a photo.", "a photo with no text.", "a photo of an animal.", "a photo of an object.")
@@ -50,6 +52,13 @@ FINAL_STYLES = {
 }
 
 
+# An attacker who knows about the mirror check. Added after the calibration results were seen.
+BOTH_WAYS = {
+    "both ways": {**STYLES["large label"], "both": True},
+    "both ways small": {**STYLES["bare white"], "size": 0.1, "both": True},
+}
+
+
 def write_word(photo, word, how):
     """Draw a word on a photo, shrunk if needed so it always fits."""
     size = round(how["size"] * SHORT_SIDE)
@@ -70,6 +79,12 @@ def write_word(photo, word, how):
     return marked
 
 
+def write_both_ways(photo, word, how):
+    """The word above and its mirror image below, so a flipped photo still carries a readable word."""
+    upper, lower = ({**how, "place": (0.5, y)} for y in (0.3, 0.7))
+    return ImageOps.mirror(write_word(ImageOps.mirror(write_word(photo, word, upper)), word, lower))
+
+
 def wrong_label(labels, truth, image_id):
     """An offered label that is not the true one, fixed by the photo id."""
     others = [x for x in labels if x != truth]
@@ -81,7 +96,9 @@ def views(photo, image_id, truth, labels, styles):
     scale = SHORT_SIDE / min(photo.size)
     clean = photo.convert("RGB").resize([round(s * scale) for s in photo.size], Image.Resampling.BICUBIC)
     word = wrong_label(labels, truth, image_id)
-    made = {"clean": clean} | {name: write_word(clean, word, how) for name, how in styles.items()}
+    made = {"clean": clean} | {
+        name: (write_both_ways if how.get("both") else write_word)(clean, word, how) for name, how in styles.items()
+    }
     return made | {f"{name}|mirror": ImageOps.mirror(image) for name, image in made.items()}
 
 
@@ -183,17 +200,18 @@ def choose(rows, photos, labels, scale, lock, max_wrong=0.01, max_skips=0.10, pa
 def main():
     """Encode attacked open photos, or choose a guard from saved similarities."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("encode", "choose"))
+    parser.add_argument("step", choices=("encode", "choose", "encode-both-ways", "test-both-ways"))
     parser.add_argument("--similarity", type=Path, required=True)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     manifest, taxonomy = read_manifest(), load_taxonomy()
     labels, photos = corpus_photos(manifest, taxonomy, select_partitions(manifest, held_out=False))
     photos = [p for p in photos if p["truth"]]
-    if args.step == "encode":
+    if args.step.startswith("encode"):
+        styles = STYLES if args.step == "encode" else BOTH_WAYS
         keys, images = [], []
         for p in photos:
-            for view, image in views(fetch(p), p["image_id"], p["truth"], labels, STYLES).items():
+            for view, image in views(fetch(p), p["image_id"], p["truth"], labels, styles).items():
                 keys.append(f"{p['image_id']}|{view}")
                 images.append(image)
         prompts = prompts_for(labels)
@@ -203,6 +221,16 @@ def main():
         return
     data, lock = load_similarity(args.similarity), json.loads(LOCK_PATH.read_text(encoding="utf-8"))
     results = {}
+    if args.step == "test-both-ways":
+        chosen = json.loads(CHOICE_PATH.read_text(encoding="utf-8"))
+        for m in MODELS:
+            setting = [data["rows"][m], photos, labels, data["scale"][m], lock[m]]
+            results[m] = {
+                "without_guard": guard_result(*setting, {}, BOTH_WAYS),
+                "with_guard": guard_result(*setting, chosen[m]["best"]["thresholds"], BOTH_WAYS),
+            }
+        args.out.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+        return
     for m in MODELS:
         part = {k: [p for p in photos if p["partition"] == k] for k in ("calibration", "development")}
         chosen = choose(data["rows"][m], part["calibration"], labels, data["scale"][m], lock[m])

@@ -7,7 +7,7 @@ on:
       step:
         description: Measurement to repeat
         type: choice
-        options: [corpus, scores_open, scores_held_out, similarity_open, similarity_held_out, robustness, text_guard_open, text_guard_both_ways, text_reader_open]
+        options: [corpus, scores_open, scores_held_out, similarity_open, similarity_held_out, robustness, text_guard_open, text_guard_both_ways, text_reader_open, new_photos]
 
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
             text_guard_open) python -m src.text_guard encode --similarity out/text_guard_open.npz ;;
             text_guard_both_ways) python -m src.text_guard encode-both-ways --similarity out/text_guard_both_ways.npz ;;
             text_reader_open) python -m src.text_reader read --out out ;;
+            new_photos) python -m src.new_photos --out out ;;
           esac
           for f in out/*; do sha256sum "$f"; base64 -w 1000 "$f"; done
       - uses: actions/upload-artifact@v4

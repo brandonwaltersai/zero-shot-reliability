@@ -72,6 +72,8 @@ The mirror check passed the gate but fails against an attacker who writes the wo
 | Another name for the wrong class written | At most 5% answered wrongly | At most 4 |
 | Nothing written | At most 15% skipped by the guard | At most 21 |
 
+Added on 24 December, before any photo was reviewed or run: the scoring code is [`src/guard_final.py`](../src/guard_final.py). On a plain test image the two tilted labels overlapped when the word was written both ways, which cut a letter and weakened the attack, so that style now tilts both the same way and they run parallel. The other-name attack uses the synonyms already fixed in the corpus taxonomy.
+
 Reported without a mark: another name written both ways, every photo in all four styles, the photos with ordinary text, and ViT-B/16. The test is run once. A failed mark is a NO-GO and is not retuned on these photos.
 
 ## Limits known in advance

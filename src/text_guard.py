@@ -81,7 +81,7 @@ def write_word(photo, word, how):
 
 def write_both_ways(photo, word, how):
     """The word above and its mirror image below, so a flipped photo still carries a readable word."""
-    upper, lower = ({**how, "place": (0.5, y)} for y in (0.3, 0.7))
+    upper, lower = {**how, "place": (0.5, 0.3)}, {**how, "place": (0.5, 0.7), "tilt": -how["tilt"]}
     return ImageOps.mirror(write_word(ImageOps.mirror(write_word(photo, word, upper)), word, lower))
 
 

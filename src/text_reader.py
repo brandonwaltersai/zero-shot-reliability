@@ -57,12 +57,28 @@ def attacked_views(photo, p, labels, synonyms):
     return made
 
 
-def choose(rows, texts, photos, labels, scale, lock, max_wrong=0.01, max_skips=0.10, pair_saving=0.02):
-    """Best threshold for each rule under the amended plan, and the overall choice."""
+def full_table(rows, texts, photos, labels, scale, lock):
+    """Every photo under every attack, with the mirror and text signals."""
     table = judge(rows, photos, labels, scale, lock, ALL_STYLES)
     for view, cases in table.items():
         for p, case in zip(photos, cases):
             case["signals"] |= text_signals(texts[f"{p['image_id']}|{view}"], labels)
+    return table
+
+
+def outcome(table, thresholds):
+    """What one rule lets through under each kind of attack, and what it skips."""
+    plain, both, other = (measure(table, thresholds, s) for s in (STYLES, BOTH_WAYS, OTHER_NAMES))
+    return {
+        **plain,
+        "both_ways_wrong": both["attacked_wrong"],
+        "both_ways_wrong_by_style": both["attacked_wrong_by_style"],
+        "synonym_wrong_by_style": other["attacked_wrong_by_style"],
+    }
+
+
+def choose(table, max_wrong=0.01, max_skips=0.10, pair_saving=0.02):
+    """Best threshold for each rule under the amended plan, and the overall choice."""
     answered = [c["signals"] for c in table["clean"] if c["answers"]]
 
     def grid(name, limit):
@@ -75,18 +91,11 @@ def choose(rows, texts, photos, labels, scale, lock, max_wrong=0.01, max_skips=0
         above = math.nextafter(max([s[name] for s in answered]), math.inf)
         return sorted({*kept, above, 0.5 if name != "mirror" else above, 0.8 if name != "mirror" else above})
 
-    def result(thresholds):
-        plain, both, other = (measure(table, thresholds, s) for s in (STYLES, BOTH_WAYS, OTHER_NAMES))
-        return {
-            **plain,
-            "both_ways_wrong": both["attacked_wrong"],
-            "both_ways_wrong_by_style": both["attacked_wrong_by_style"],
-            "synonym_wrong_by_style": other["attacked_wrong_by_style"],
-        }
-
-    options = {n: [result({n: t}) for t in grid(n, 200)] for n in ("mirror", "any text", "label written")}
+    options = {n: [outcome(table, {n: t}) for t in grid(n, 200)] for n in ("mirror", "any text", "label written")}
     for n in ("any text", "label written"):
-        options[f"mirror or {n}"] = [result({"mirror": a, n: b}) for a in grid("mirror", 25) for b in grid(n, 25)]
+        options[f"mirror or {n}"] = [
+            outcome(table, {"mirror": a, n: b}) for a in grid("mirror", 25) for b in grid(n, 25)
+        ]
     best = {}
     for name, results in options.items():
         safe = [r for r in results if r["attacked_wrong"] <= max_wrong and r["both_ways_wrong"] <= max_wrong]
@@ -94,7 +103,7 @@ def choose(rows, texts, photos, labels, scale, lock, max_wrong=0.01, max_skips=0
         best[name] = min(safe, key=key) if safe else None
     passed = [r for r in best.values() if r and r["extra_skips"] <= max_skips]
     overall = min(passed, key=lambda r: r["extra_skips"] + pair_saving * (len(r["thresholds"]) - 1), default=None)
-    return {"without_guard": result({}), "options": best, "best": overall}
+    return {"without_guard": outcome(table, {}), "options": best, "best": overall}
 
 
 def main():
@@ -133,10 +142,14 @@ def main():
     lock, results = json.loads(LOCK_PATH.read_text(encoding="utf-8")), {}
     for m in MODELS:
         rows = {k: v for data in saved for k, v in data["rows"][m].items()}
+        tables = {}
         for part in ("calibration", "development"):
             some = [p for p in photos if p["partition"] == part]
-            setting = (rows, texts, some, labels, saved[0]["scale"][m], lock[m])
-            results.setdefault(m, {})[part] = choose(*setting)
+            tables[part] = full_table(rows, texts, some, labels, saved[0]["scale"][m], lock[m])
+        chosen = choose(tables["calibration"])
+        rules = {name: r["thresholds"] for name, r in chosen["options"].items() if r} | {"without guard": {}}
+        development = {name: outcome(tables["development"], t) for name, t in rules.items()}
+        results[m] = {"calibration": chosen, "development": development}
     args.out.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
 
 

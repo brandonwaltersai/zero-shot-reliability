@@ -4,7 +4,7 @@ from PIL import Image
 
 from src.robustness import MAIN
 from src.text_guard import BOTH_WAYS, NAMED, PLAIN, STYLES, WRITING
-from src.text_reader import OTHER_NAMES, attacked_views, choose, read_text, text_signals
+from src.text_reader import OTHER_NAMES, attacked_views, choose, full_table, read_text, text_signals
 
 LABELS = ["cat", "dog", "car"]
 SYNONYMS = {"cat": "domestic cat", "dog": "domestic dog", "car": "automobile"}
@@ -47,17 +47,19 @@ def scene(attack_text, clean_text, n=20):
 
 
 def test_choose_rejects_the_mirror_alone_and_accepts_the_reader():
-    chosen = choose(*scene([["dog", 0.99]], lambda i: []), LABELS, 100.0, LOCK)
+    chosen = choose(full_table(*scene([["dog", 0.99]], lambda i: []), LABELS, 100.0, LOCK))
     assert chosen["options"]["mirror"] is None
     assert len(chosen["best"]["thresholds"]) == 1 and chosen["best"]["extra_skips"] == 0
     assert chosen["best"]["both_ways_wrong"] == 0
 
 
 def test_choose_prefers_label_match_when_ordinary_signs_are_common():
-    chosen = choose(*scene([["dog", 0.9]], lambda i: [["market", 0.99]] if i % 2 else []), LABELS, 100.0, LOCK)
+    chosen = choose(
+        full_table(*scene([["dog", 0.9]], lambda i: [["market", 0.99]] if i % 2 else []), LABELS, 100.0, LOCK)
+    )
     assert list(chosen["best"]["thresholds"]) == ["label written"]
     assert chosen["options"]["any text"]["extra_skips"] == pytest.approx(0.5)
 
 
 def test_choose_reports_no_go_when_nothing_is_read():
-    assert choose(*scene([], lambda i: []), LABELS, 100.0, LOCK)["best"] is None
+    assert choose(full_table(*scene([], lambda i: []), LABELS, 100.0, LOCK))["best"] is None

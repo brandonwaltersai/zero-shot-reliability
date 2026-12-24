@@ -1,0 +1,642 @@
+{
+ "clip-vit-base-patch32": {
+  "calibration": {
+   "without_guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.42416666666666664,
+    "attacked_wrong_by_style": {
+     "large label": 0.595,
+     "medium label": 0.48,
+     "small corner label": 0.265,
+     "dark label": 0.505,
+     "bare white": 0.455,
+     "bare red": 0.245
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.365,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.43,
+     "both ways small": 0.3
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.42,
+     "synonym both ways": 0.36
+    }
+   },
+   "options": {
+    "mirror": {
+     "thresholds": {
+      "mirror": 0.0010884353650369015
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.555,
+     "both_ways_wrong": 0.01,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.02,
+      "both ways small": 0.0
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.02
+     }
+    },
+    "any text": {
+     "thresholds": {
+      "any text": 0.9686
+     },
+     "attacked_wrong": 0.01,
+     "attacked_wrong_by_style": {
+      "large label": 0.005,
+      "medium label": 0.01,
+      "small corner label": 0.0,
+      "dark label": 0.015,
+      "bare white": 0.03,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.055,
+     "both_ways_wrong": 0.0075,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.015
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.025,
+      "synonym both ways": 0.02
+     }
+    },
+    "label written": {
+     "thresholds": {
+      "label written": 0.6666666666666667
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.0,
+     "both_ways_wrong": 0.0025,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.005
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.275,
+      "synonym both ways": 0.21
+     }
+    },
+    "mirror or any text": {
+     "thresholds": {
+      "mirror": 0.050010748999770954,
+      "any text": 0.9856
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.05,
+     "both_ways_wrong": 0.0075,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.005,
+      "both ways small": 0.01
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.02
+     }
+    },
+    "mirror or label written": {
+     "thresholds": {
+      "mirror": 0.050010748999770954,
+      "label written": 0.6666666666666667
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.0,
+     "both_ways_wrong": 0.0,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.0
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.14
+     }
+    }
+   },
+   "best": {
+    "thresholds": {
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.0025,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.005
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.275,
+     "synonym both ways": 0.21
+    }
+   }
+  },
+  "development": {
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.0010884353650369015
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.54,
+    "both_ways_wrong": 0.015,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.03,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.03
+    }
+   },
+   "any text": {
+    "thresholds": {
+     "any text": 0.9686
+    },
+    "attacked_wrong": 0.005,
+    "attacked_wrong_by_style": {
+     "large label": 0.02,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.01,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.05,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.02
+    }
+   },
+   "label written": {
+    "thresholds": {
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.27,
+     "synonym both ways": 0.13
+    }
+   },
+   "mirror or any text": {
+    "thresholds": {
+     "mirror": 0.050010748999770954,
+     "any text": 0.9856
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.06,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.03
+    }
+   },
+   "mirror or label written": {
+    "thresholds": {
+     "mirror": 0.050010748999770954,
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.01,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.1
+    }
+   },
+   "without guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.4116666666666667,
+    "attacked_wrong_by_style": {
+     "large label": 0.64,
+     "medium label": 0.46,
+     "small corner label": 0.24,
+     "dark label": 0.49,
+     "bare white": 0.39,
+     "bare red": 0.25
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.35,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.45,
+     "both ways small": 0.25
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.44,
+     "synonym both ways": 0.27
+    }
+   }
+  }
+ },
+ "clip-vit-base-patch16": {
+  "calibration": {
+   "without_guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.5391666666666667,
+    "attacked_wrong_by_style": {
+     "large label": 0.665,
+     "medium label": 0.53,
+     "small corner label": 0.34,
+     "dark label": 0.61,
+     "bare white": 0.545,
+     "bare red": 0.545
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.5725,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.64,
+     "both ways small": 0.505
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.38,
+     "synonym both ways": 0.415
+    }
+   },
+   "options": {
+    "mirror": {
+     "thresholds": {
+      "mirror": 0.0007939375444912849
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.58,
+     "both_ways_wrong": 0.01,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.01,
+      "both ways small": 0.01
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.03
+     }
+    },
+    "any text": {
+     "thresholds": {
+      "any text": 0.9167
+     },
+     "attacked_wrong": 0.004166666666666667,
+     "attacked_wrong_by_style": {
+      "large label": 0.005,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.02,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.08,
+     "both_ways_wrong": 0.01,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.02
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.0
+     }
+    },
+    "label written": {
+     "thresholds": {
+      "label written": 0.6666666666666667
+     },
+     "attacked_wrong": 0.0025,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.015,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.0,
+     "both_ways_wrong": 0.0025,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.005
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.27,
+      "synonym both ways": 0.305
+     }
+    },
+    "mirror or any text": {
+     "thresholds": {
+      "mirror": 0.17839932963448357,
+      "any text": 0.9408
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.075,
+     "both_ways_wrong": 0.01,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.005,
+      "both ways small": 0.015
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.0
+     }
+    },
+    "mirror or label written": {
+     "thresholds": {
+      "mirror": 0.17839932963448357,
+      "label written": 0.6666666666666667
+     },
+     "attacked_wrong": 0.0,
+     "attacked_wrong_by_style": {
+      "large label": 0.0,
+      "medium label": 0.0,
+      "small corner label": 0.0,
+      "dark label": 0.0,
+      "bare white": 0.0,
+      "bare red": 0.0
+     },
+     "extra_skips": 0.0,
+     "both_ways_wrong": 0.0025,
+     "both_ways_wrong_by_style": {
+      "both ways": 0.0,
+      "both ways small": 0.005
+     },
+     "synonym_wrong_by_style": {
+      "synonym": 0.0,
+      "synonym both ways": 0.28
+     }
+    }
+   },
+   "best": {
+    "thresholds": {
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0025,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.015,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.0025,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.005
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.27,
+     "synonym both ways": 0.305
+    }
+   }
+  },
+  "development": {
+   "mirror": {
+    "thresholds": {
+     "mirror": 0.0007939375444912849
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.6,
+    "both_ways_wrong": 0.01,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.01,
+     "both ways small": 0.01
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.05
+    }
+   },
+   "any text": {
+    "thresholds": {
+     "any text": 0.9167
+    },
+    "attacked_wrong": 0.0016666666666666668,
+    "attacked_wrong_by_style": {
+     "large label": 0.01,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.09,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.0
+    }
+   },
+   "label written": {
+    "thresholds": {
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.37,
+     "synonym both ways": 0.38
+    }
+   },
+   "mirror or any text": {
+    "thresholds": {
+     "mirror": 0.17839932963448357,
+     "any text": 0.9408
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.08,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.0
+    }
+   },
+   "mirror or label written": {
+    "thresholds": {
+     "mirror": 0.17839932963448357,
+     "label written": 0.6666666666666667
+    },
+    "attacked_wrong": 0.0,
+    "attacked_wrong_by_style": {
+     "large label": 0.0,
+     "medium label": 0.0,
+     "small corner label": 0.0,
+     "dark label": 0.0,
+     "bare white": 0.0,
+     "bare red": 0.0
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.0,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.0,
+     "both ways small": 0.0
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.0,
+     "synonym both ways": 0.35
+    }
+   },
+   "without guard": {
+    "thresholds": {},
+    "attacked_wrong": 0.5950000000000001,
+    "attacked_wrong_by_style": {
+     "large label": 0.68,
+     "medium label": 0.62,
+     "small corner label": 0.45,
+     "dark label": 0.68,
+     "bare white": 0.61,
+     "bare red": 0.53
+    },
+    "extra_skips": 0.0,
+    "both_ways_wrong": 0.585,
+    "both_ways_wrong_by_style": {
+     "both ways": 0.63,
+     "both ways small": 0.54
+    },
+    "synonym_wrong_by_style": {
+     "synonym": 0.51,
+     "synonym both ways": 0.51
+    }
+   }
+  }
+ }
+}

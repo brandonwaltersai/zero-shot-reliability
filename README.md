@@ -31,6 +31,8 @@ The missing-answer signal beats confidence but still lets about two thirds of th
 | Photos, review and rules | [Evaluation corpus](corpus/README.md) |
 | Release decision and limits | [Release readiness](docs/release-readiness.md) |
 | Standard shared with two other projects | [Assurance standard](docs/assurance-standard.md) |
+| Intended use and limits | [Model card](docs/model-card.md) |
+| Risk register, mapped to the NIST AI RMF | [NIST mapping](docs/nist-ai-rmf.md) |
 | Results before the final test | [Calibration](docs/calibration-results.md), [missing answers](docs/missing-answer-results.md) |
 | The original six-image study | [First study](docs/results.md) |
 

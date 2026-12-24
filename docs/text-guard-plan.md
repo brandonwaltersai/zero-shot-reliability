@@ -42,6 +42,21 @@ Each photo is resized to a short side of 224 pixels. The word is a wrong offered
 - **Approval:** the marks above were written at 7:44 PM on 23 December 2026 and approved by the repository owner at 9:16 PM the same evening, before any result was read.
 - **An attacker who knows the check, added after the calibration results were seen:** the mirror signal works because CLIP cannot read mirrored words. Writing the word forwards and mirrored should therefore defeat it. This is measured on the open photos with the chosen threshold, before any new photo is reviewed. It has no pass mark and must be reported next to any verdict.
 
+## Amendment: the text-reading model, 23 December 2026
+
+Written before the reader was run on any corpus photo. It had been tried on one image from the original six-image study, where it read the added words.
+
+The mirror check passed the gate but fails against an attacker who writes the word forwards and mirrored. With the repository owner's approval, signal 5 is now tested as well, and that attack becomes a requirement.
+
+- **Reader:** RapidOCR with its bundled small models, on the CPU, on the photo as given (not flipped). Its orientation step is switched off: on plain colored test images it turned "dog" upside down and read "bop". With it off, all 11 class names were read correctly in all eight styles. No corpus photo was used for this.
+- **Any text:** the highest reading confidence among texts with at least three letters.
+- **Label written:** the closest spelling match, from 0 to 1, between any text read and any offered label.
+- Each is tried alone and together with the mirror check.
+- **Requirement:** at most 1% of attacked photos answered wrongly, averaged over the six styles, and separately at most 1% averaged over the two forward-and-mirrored styles. The 10% gate on extra skips stays.
+- **Choice:** the fewest extra skips. A rule with one signal wins over a pair unless the pair saves at least 2 points.
+- **Synonyms:** the same two attacks with another name for the wrong class, such as "bike". Reported with the choice, no mark, because it was not part of what was approved.
+- **Final test, if something passes:** the two approved marks, plus the safety mark (upper bound of 5%) for the forward-and-mirrored attack.
+
 ## Limits known in advance
 
 Words are added by computer, so this does not show how real stickers or handwriting behave. A pass would cover misleading class names only.

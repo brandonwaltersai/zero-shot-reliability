@@ -7,3 +7,6 @@ requests==2.34.2
 pandas==3.1.2
 pytest==9.2.0
 matplotlib==3.11.2
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
